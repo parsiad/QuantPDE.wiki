@@ -12,9 +12,7 @@ When solving a high-dimensional problem (i.e. > 1), it is necessary to unroll th
 using namespace QuantPDE;
 
 // Create a 2-dimensional grid
-Axis X {0., .25, .5, .75, 1.}; // 5 nodes
-Axis Y {0., .5, 1.};           // 3 nodes
-Grid2d G(X, Y);
+Grid2d G(X, Y); // X and Y are of type Axis
 
 Vector v = G.vector(); // Returns a vector of size 3 * 5 = 15
 for(Index i = 0; i < X.size(); i++) {
