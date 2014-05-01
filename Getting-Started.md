@@ -1,5 +1,54 @@
-### Coming soon!
+### Introduction
+
+TODO
+
+### Unrolled vectors
+
+When solving a high-dimensional problem (i.e. > 1), it is necessary to unroll the numerical solution into a single vector in order to be able to pass it to a linear solver. For example, consider the following code:
 
 ```cpp
-#include <test>
+#include <QuantPDE/Core>
+
+using namespace QuantPDE;
+
+// Create a 2-dimensional grid
+Axis X {0., .25, .5, .75, 1.}; // 5 nodes
+Axis Y {0., .5, 1.};           // 3 nodes
+Grid2d G(X, Y);
+
+Vector v = G.vector(); // Returns a vector of size 3 * 5 = 15
+for(Index i = 0; i < X.size(); i++) {
+    for(Index j = 0; j < Y.size(); j++) {
+        // v_{i, j} = X_i * Y_j
+        v(i + j * X.size()) = X(i) * Y(j);
+    }
+}
 ```
+
+As this is tedious work (especially in higher-dimensions), QuantPDE provides a mechanism to make indexing into an unrolled vector natural. 
+
+```cpp
+// Create a accessor to the vector
+auto v_G = G.accessor(v);
+// v_{i,j} = X_i * Y_j
+for(Index i = 0; i < X.size(); i++) {
+    for(Index j = 0; j < Y.size(); j++) {
+        // v_{i, j} = X_i * Y_j
+        v_G(i, j) = X(i) * Y(j);
+    }
+}
+```
+
+Alternatively, one can also use accessors as iterable objects to accomplish the same goal:
+
+```cpp
+for( auto v_ij : G.accessor(v) ) {
+        // Get the indices i and j associated with this node
+        auto ij = &v_ij;
+        Index i = ij[0], j = ij[1];
+        // Set the value at this node
+        *v_ij = X(i) * Y(j);
+}
+```
+
+The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
