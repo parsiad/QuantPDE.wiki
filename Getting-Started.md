@@ -52,6 +52,7 @@ for(Index i = 0; i < X.size(); i++) {
 Alternatively, one can also use accessors as iterable objects to accomplish the same goal:
 
 ```cpp
+// Foreach loop over the elements in the vector
 for(auto v_ij : G.accessor(v)) {
         // Get the indices i and j associated with this node
         auto ij = &v_ij;
