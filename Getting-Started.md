@@ -28,9 +28,9 @@ for(Index i = 0; i < X.size(); i++) {
 As this is tedious work (especially in higher-dimensions), QuantPDE provides a mechanism to make indexing into an unrolled vector natural. 
 
 ```cpp
-// Create a accessor to the vector
+// Create an accessor to the vector
 auto v_G = G.accessor(v);
-// v_{i,j} = X_i * Y_j
+
 for(Index i = 0; i < X.size(); i++) {
     for(Index j = 0; j < Y.size(); j++) {
         // v_{i, j} = X_i * Y_j
