@@ -61,7 +61,7 @@ for(auto v_ij : G.accessor(v)) {
 }
 ```
 
-The dereference operator & has a return type of ```const Index *index```.
+The address-of operator ```&``` is used to retrieve the indices associated with the relevant node (the operator has a return type of ```const Index *index```). The dereference operator ```*```  retrieves a reference to the value in the vector associated with the relevant node (the operator has a return type of ```double &``` or ```double```, depending on the context).
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
 
