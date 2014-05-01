@@ -57,6 +57,7 @@ for(auto v_ij : G.accessor(v)) {
         // Get the indices i and j associated with this node
         auto ij = &v_ij;
         Index i = ij[0], j = ij[1];
+
         // Set the value at this node
         *v_ij = X(i) * Y(j);
 }
