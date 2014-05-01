@@ -18,7 +18,7 @@ Pricing routines for particular derivatives, on the other hand, are compiled.
 
 # Unrolling
 
-## Unrolled vectors
+## Vectors
 
 When solving a high-dimensional problem (i.e. > 1), it is necessary to unroll the numerical solution into a single vector in order to be able to pass it to a linear solver. For example, consider the following code:
 
@@ -65,7 +65,7 @@ In particular, the dereference operator & returns ```const Index *index```.
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
 
-## Unrolled (Square) Matrices
+## (Square) Matrices
 
 Similarly, QuantPDE provides an easy way to index into matrices when the underlying problem is high-dimensional. Currently, QuantPDE only supports row major orderings.
 
