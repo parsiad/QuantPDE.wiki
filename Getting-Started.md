@@ -65,7 +65,7 @@ In particular, the dereference operator & returns ```const Index *index```.
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
 
-# Unrolled (Square) Matrices
+## Unrolled (Square) Matrices
 
 Similarly, QuantPDE provides an easy way to index into matrices when the underlying problem is high-dimensional. Currently, QuantPDE only supports row major orderings.
 
