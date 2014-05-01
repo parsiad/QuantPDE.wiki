@@ -4,7 +4,7 @@ QuantPDE is a high-performance, open-source, C++ library for pricing derivatives
 
 ### Linking (or a lack thereof)
 
-To take advantage of as much compile-time auto-vectorization as possible, the Core QuantPDE library is not compiled (and hence there is nothing to link to when you are writing code that uses the Core QuantPDE routines). Simply start with:
+To take advantage of as much compile-time auto-vectorization as possible, the Core QuantPDE routines are not compiled (and hence there is nothing to link to when you are writing code that uses the Core QuantPDE routines). Simply start with:
 
 ```cpp
 #include <QuantPDE/Core>
