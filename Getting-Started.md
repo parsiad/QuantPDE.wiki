@@ -61,7 +61,7 @@ for(auto v_ij : G.accessor(v)) {
 }
 ```
 
-In particular, the dereference operator & returns ```const Index *index```.
+The dereference operator & has a return type of ```const Index *index```.
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
 
