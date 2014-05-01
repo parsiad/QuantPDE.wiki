@@ -57,4 +57,6 @@ for( auto v_ij : G.accessor(v) ) {
 }
 ```
 
+In particular, the dereference operator & returns ```cpp const Index *index```.
+
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
