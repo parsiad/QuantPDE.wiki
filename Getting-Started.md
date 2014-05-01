@@ -2,15 +2,23 @@
 
 TODO
 
+### Linking (or a lack thereof)
+
+To take advantage of as much compile-time auto-vectorization as possible, the Core QuantPDE library is not compiled (and hence there is nothing to link to when you are writing your own code). Simply start with:
+
+```cpp
+#include <QuantPDE/Core>
+
+using namespace QuantPDE; // Everything lives in the QuantPDE namespace
+```
+
+Pricing routines for particular derivatives, on the other hand, are compiled.
+
 ### Unrolled vectors
 
 When solving a high-dimensional problem (i.e. > 1), it is necessary to unroll the numerical solution into a single vector in order to be able to pass it to a linear solver. For example, consider the following code:
 
 ```cpp
-#include <QuantPDE/Core>
-
-using namespace QuantPDE;
-
 // Create a 2-dimensional grid
 Grid2d G(X, Y); // X and Y are of type Axis
 
