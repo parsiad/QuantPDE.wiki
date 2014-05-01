@@ -1,7 +1,1 @@
-### Installing QuantPDE
-
-...
-
-### Hello World
-
-...
+### Coming soon!
