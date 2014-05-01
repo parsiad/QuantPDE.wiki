@@ -1,8 +1,8 @@
-## Introduction
+# Introduction
 
 QuantPDE is a high-performance, open-source, C++ library for pricing derivatives.
 
-## Linking (or a lack thereof)
+# Linking (or a lack thereof)
 
 To take advantage of as much compile-time auto-vectorization as possible, the Core QuantPDE routines are not compiled (and hence there is nothing to link to when you are writing code that uses the Core QuantPDE routines). Simply start with:
 
@@ -13,6 +13,8 @@ using namespace QuantPDE; // Everything lives in the QuantPDE namespace
 ```
 
 Pricing routines for particular derivatives, on the other hand, are compiled.
+
+# Unrolling
 
 ## Unrolled vectors
 
@@ -60,3 +62,33 @@ for( auto v_ij : G.accessor(v) ) {
 In particular, the dereference operator & returns ```const Index *index```.
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
+
+# Unrolled (Square) Matrices
+
+Similarly, QuantPDE provides an easy way to index into matrices when the underlying problem is high-dimensional. Currently, QuantPDE only supports row major orderings.
+
+```cpp
+// Create a 2-dimensional grid
+Grid2d G(X, Y);
+
+// Create a matrix with 1 nonzero element reserved per row
+Matrix M = G.matrix();
+M.reserve(Eigen::VectorXi::Constant(n, 1));
+
+// Make the identity matrix
+auto M_G = G.accessor(M);
+for(Index i = 0; i < X.size(); i++) {
+        for(Index j = 0; j < Y.size(); j++) {
+                M_G(i, j, i, j) = 1.;
+                // The first pair of indices is used to resolve the row
+                // index of the matrix, while the second pair is used to
+                // resolve the column index of the matrix
+        }
+}
+
+// The following results in undefined behaviour since we have already
+// assigned a value to this position:
+// M_G(0, 0, 0, 0) = 1.;
+
+M.makeCompressed();
+```
