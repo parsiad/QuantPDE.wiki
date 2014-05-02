@@ -24,7 +24,7 @@ A Grid is a convenience class representing a rectilinear grid.
 Axis X { 0., 1., 2., 3., 4., 5. };
 Axis Y { 0., 25., 50., 75., 100. };
 
-// Create a two-dimensional grid
+// Create a rectilinear grid consisting of 6 * 5 = 30 nodes
 Grid2d G(X, Y);
 ```
 
