@@ -16,6 +16,20 @@ using namespace QuantPDE; // Everything lives in the QuantPDE namespace
 
 Pricing routines for particular derivatives, on the other hand, are compiled.
 
+# Grids
+
+A Grid is a convenience class representing a rectilinear grid.
+
+```cpp
+Axis X { 0., 1., 2., 3., 4., 5. };
+Axis Y { 0., 25., 50., 75., 100. };
+
+// Create a two-dimensional grid
+Grid2d G(X, Y);
+```
+
+Grids can be of arbitrary dimension via the use of the ```GridXd``` type. For low dimensional grids, the corresponding low-dimensional type (e.g. ```Grid1d```, ```Grid2d```, etc.) should always be used in lieu of ```GridXd```, as the latter provides more flexibility at the cost of performance.
+
 # Unrolling
 
 ## Vectors
