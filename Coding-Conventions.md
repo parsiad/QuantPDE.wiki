@@ -39,7 +39,7 @@ class C {
 
 ### Rule-of-Three becomes Rule-of-Five with C++11?
 
-"Rule-of-Three becomes Rule-of-Five with C++11?" C++. StackOverflow. 11 May 2014 <http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11>.
+**"Rule-of-Three becomes Rule-of-Five with C++11?" C++. StackOverflow. 11 May 2014 <http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11>.**
 
 Each class should explicitly define exactly one of the following set of special member functions:
 
