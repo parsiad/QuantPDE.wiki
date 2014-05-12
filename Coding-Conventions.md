@@ -23,20 +23,6 @@ The ```noexcept``` qualifier should be used on all constructors and assignment o
 * If a copy constructor or destructor is explicitly declared, then automatic generation of the copy-assignment operator is deprecated.
 * If a copy-assignment operator or destructor is explicitly declared, then automatic generation of the copy constructor is deprecated.
 
-## Being explicit
-
-The rules above are complicated, and hence authors are urged to define special functions explicitly whenever possible. It is advised to start with the boilerplate below and to modify it as necessary.
-
-```cpp
-class C {
-    C(const C&) noexcept = default;
-    C(C&&) noexcept = default;
-    ~C() noexcept = default;
-    C &operator=(const C&) & noexcept = default;
-    C &operator=(C&&) & noexcept = default;
-};
-```
-
 ### Rule-of-Three becomes Rule-of-Five with C++11?
 
 **"Rule-of-Three becomes Rule-of-Five with C++11?" C++. StackOverflow. 11 May 2014 <http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11>.**
