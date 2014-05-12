@@ -1,4 +1,6 @@
-This document outlines coding conventions used in the QuantPDE library.
+# Introduction
+
+This document outlines coding conventions used in the QuantPDE library. QuantPDE assumes C++11. As such, C++14 should be avoided if possible (especially in Core routines).
 
 # The rule of three, four, and five
 
