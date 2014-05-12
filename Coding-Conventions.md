@@ -2,9 +2,40 @@
 
 This document outlines coding conventions used in the QuantPDE library. QuantPDE assumes C++11. As such, C++14 should be avoided if possible (especially in Core routines).
 
+# ```noexcept``` qualifier
+
+The ```noexcept``` qualifier should be used on all constructors and assignment operators (when applicable). Throwing exceptions on construction and assignment should be avoided if possible. ```noexcept``` is omitted on destructors as they are implicitly qualified with ```noexcept```. 
+
 # The rule of three, four, and five
 
-From http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11
+## Special function rules (C++11)
+
+> * If any constructor is explicitly declared, then no default constructor is automatically generated.
+> * If a virtual destructor is explicitly declared, then no default destructor is automatically generated.
+> * If a move constructor or move-assignment operator is explicitly declared, then:
+>     * No copy constructor is automatically generated.
+>     * No copy-assignment operator is automatically generated.
+> * If a copy constructor, copy-assignment operator, move constructor, move-assignment operator, or destructor is explicitly declared, then:
+>     * No move constructor is automatically generated.
+>     * No move-assignment operator is automatically generated.
+> * If a copy constructor or destructor is explicitly declared, then automatic generation of the copy-assignment operator is deprecated.
+> * If a copy-assignment operator or destructor is explicitly declared, then automatic generation of the copy constructor is deprecated.
+
+## Confusion
+
+The rules above are complicated, and hence authors are urged to define special functions explicitly whenever possible. For example, 
+
+```cpp
+class C final {
+    C(const C&) noexcept = default;
+    C(C&&) noexcept = default;
+    ~C() noexcept = default;
+    C &operator=(const C&) & noexcept = default;
+    C &operator=(C&&) & noexcept = default;
+};
+```
+
+## http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11
 
 Each class should explicitly define exactly one of the following set of special member functions:
 
@@ -48,7 +79,3 @@ In contrast to the Rule of the Big Three, where failing to adhere to the rule ca
 For resource-managing classes you can define the copy constructor and copy assignment operator as deleted (which counts as definition) if the underlying resource cannot be copied. Often you still want move constructor and move assignment operator. Copy and move assignment operators will often be implemented using swap, as in C++03. If you have a move constructor and move assignment operator, specializing std::swap will become unimportant because the generic std::swap uses the move constructor and move assignment operator if available, and that should be fast enough.
 
 Classes that are not meant for resource management (i.e., no non-empty destructor) or subtype polymorphism (i.e., no virtual destructor) should declare none of the five special member functions; they will all be auto-generated and behave correct and fast.
-
-# ```noexcept``` qualifier
-
-The ```noexcept``` qualifier should be used on all constructors and assignment operators (when applicable). Throwing exceptions on construction and assignment should be avoided if possible. ```noexcept``` is omitted on destructors as they are implicitly qualified with ```noexcept```. 
