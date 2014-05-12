@@ -21,7 +21,7 @@ The ```noexcept``` qualifier should be used on all constructors and assignment o
 * If a copy constructor or destructor is explicitly declared, then automatic generation of the copy-assignment operator is deprecated.
 * If a copy-assignment operator or destructor is explicitly declared, then automatic generation of the copy constructor is deprecated.
 
-## Confusion
+## Being explicit
 
 The rules above are complicated, and hence authors are urged to define special functions explicitly whenever possible. For example, 
 
@@ -35,7 +35,7 @@ class C final {
 };
 ```
 
-## http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11
+### An excerpt from http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11
 
 Each class should explicitly define exactly one of the following set of special member functions:
 
