@@ -83,30 +83,35 @@ The latter method is more useful when the dimension (i.e. number of axes) of the
 
 ## Matrices (square)
 
-Similarly, QuantPDE provides an easy way to index into matrices when the underlying problem is high-dimensional. Currently, QuantPDE only supports row major orderings.
+Similarly, QuantPDE provides an easy way to index into matrices when the underlying problem is high-dimensional. Currently, QuantPDE only supports row major orderings. The example below builds the discrete Laplace operator.
 
 ```cpp
 // Create a 2-dimensional grid
 Grid2d G(X, Y);
+Index m = X.size();
+Index n = Y.size();
 
 // Create a matrix with 1 nonzero element reserved per row
 Matrix M = G.matrix();
-M.reserve(Eigen::VectorXi::Constant(n, 1));
+M.reserve(IntegerVector::Constant(G.size(), 4));
 
-// Make the identity matrix
 auto M_G = G.accessor(M);
-for(Index i = 0; i < X.size(); i++) {
-        for(Index j = 0; j < Y.size(); j++) {
-                M_G(i, j, i, j) = 1.;
-                // The first pair of indices is used to resolve the row
-                // index of the matrix, while the second pair is used to
-                // resolve the column index of the matrix
+
+// Branching inside the loop is expensive and should be eliminated
+// in production code
+for(Index i = 0; i < m; i++) {
+        for(Index j = 0; j < n; j++) {
+                if(i > 0)     M_G(i, j, i - 1, j    ) = -1.;
+                if(j > 0)     M_G(i, j, i,     j - 1) = -1.;
+                              M_G(i, j, i,     j    ) =  4.;
+                if(j < n - 1) M_G(i, j, i,     j + 1) = -1.;
+                if(i < m - 1) M_G(i, j, i + 1, j    ) = -1.;
         }
 }
 
 // The following results in undefined behaviour since we have already
 // assigned a value to this position:
-// M_G(0, 0, 0, 0) = 1.;
+// M_G(0, 0, 0, 0) = 4.;
 
 M.makeCompressed();
 ```
