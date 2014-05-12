@@ -1,3 +1,5 @@
 This document outlines coding conventions used in the QuantPDE library.
 
-TODO
+# ```noexcept``` qualifier
+
+The ```noexcept``` qualifier should be used on all constructors and assignment operators. ```noexcept``` is omitted on destructors as they are implicitly qualified with ```noexcept```. 
