@@ -81,7 +81,7 @@ The address-of operator ```&``` is used to retrieve the indices associated with 
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
 
-## (Square) Matrices
+## Matrices (square)
 
 Similarly, QuantPDE provides an easy way to index into matrices when the underlying problem is high-dimensional. Currently, QuantPDE only supports row major orderings.
 
