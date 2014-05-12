@@ -10,16 +10,16 @@ The ```noexcept``` qualifier should be used on all constructors and assignment o
 
 ## Special function rules (C++11)
 
-> * If any constructor is explicitly declared, then no default constructor is automatically generated.
-> * If a virtual destructor is explicitly declared, then no default destructor is automatically generated.
-> * If a move constructor or move-assignment operator is explicitly declared, then:
->     * No copy constructor is automatically generated.
->     * No copy-assignment operator is automatically generated.
-> * If a copy constructor, copy-assignment operator, move constructor, move-assignment operator, or destructor is explicitly declared, then:
->     * No move constructor is automatically generated.
->     * No move-assignment operator is automatically generated.
-> * If a copy constructor or destructor is explicitly declared, then automatic generation of the copy-assignment operator is deprecated.
-> * If a copy-assignment operator or destructor is explicitly declared, then automatic generation of the copy constructor is deprecated.
+* If any constructor is explicitly declared, then no default constructor is automatically generated.
+* If a virtual destructor is explicitly declared, then no default destructor is automatically generated.
+* If a move constructor or move-assignment operator is explicitly declared, then:
+    * No copy constructor is automatically generated.
+    * No copy-assignment operator is automatically generated.
+* If a copy constructor, copy-assignment operator, move constructor, move-assignment operator, or destructor is explicitly declared, then:
+    * No move constructor is automatically generated.
+    * No move-assignment operator is automatically generated.
+* If a copy constructor or destructor is explicitly declared, then automatic generation of the copy-assignment operator is deprecated.
+* If a copy-assignment operator or destructor is explicitly declared, then automatic generation of the copy constructor is deprecated.
 
 ## Confusion
 
