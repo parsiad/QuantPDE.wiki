@@ -4,7 +4,7 @@ This document outlines coding conventions used in the QuantPDE library. QuantPDE
 
 # ```noexcept``` qualifier
 
-The ```noexcept``` qualifier should be used on all constructors and assignment operators (when applicable). Throwing exceptions on construction and assignment should be avoided if possible. ```noexcept``` is omitted on destructors as they are implicitly qualified with ```noexcept```. 
+The ```noexcept``` qualifier should be used on all constructors and assignment operators (when applicable). Throwing exceptions on construction and assignment should be avoided if possible.
 
 # The rule of three, four, and five
 
@@ -23,10 +23,10 @@ The ```noexcept``` qualifier should be used on all constructors and assignment o
 
 ## Being explicit
 
-The rules above are complicated, and hence authors are urged to define special functions explicitly whenever possible. For example, 
+The rules above are complicated, and hence authors are urged to define special functions explicitly whenever possible. It is advised to start with the boilerplate
 
 ```cpp
-class C final {
+class C {
     C(const C&) noexcept = default;
     C(C&&) noexcept = default;
     ~C() noexcept = default;
@@ -34,6 +34,8 @@ class C final {
     C &operator=(C&&) & noexcept = default;
 };
 ```
+
+and to modify the above as necessary.
 
 ### An excerpt from http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11
 
