@@ -23,7 +23,7 @@ The ```noexcept``` qualifier should be used on all constructors and assignment o
 
 ## Being explicit
 
-The rules above are complicated, and hence authors are urged to define special functions explicitly whenever possible. It is advised to start with the boilerplate
+The rules above are complicated, and hence authors are urged to define special functions explicitly whenever possible. It is advised to start with the boilerplate below and to modify it as necessary.
 
 ```cpp
 class C {
@@ -34,8 +34,6 @@ class C {
     C &operator=(C&&) & noexcept = default;
 };
 ```
-
-and to modify the above as necessary.
 
 ### An excerpt from http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11
 
