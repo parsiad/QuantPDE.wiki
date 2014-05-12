@@ -8,7 +8,7 @@ The ```noexcept``` qualifier should be used on all constructors and assignment o
 
 # The rule of three, four, and five
 
-## Special function rules (C++11)
+## Explicitly Defaulted and Deleted Functions
 
 **"Explicitly Defaulted and Deleted Functions." Microsoft Developer Network. Microsoft. 11 May 2014 <http://msdn.microsoft.com/en-us/library/dn457344.aspx>.**
 
@@ -37,7 +37,9 @@ class C {
 };
 ```
 
-### An excerpt from http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11
+### Rule-of-Three becomes Rule-of-Five with C++11?
+
+"Rule-of-Three becomes Rule-of-Five with C++11?" C++. StackOverflow. 11 May 2014 <http://stackoverflow.com/questions/4782757/rule-of-three-becomes-rule-of-five-with-c11>.
 
 Each class should explicitly define exactly one of the following set of special member functions:
 
