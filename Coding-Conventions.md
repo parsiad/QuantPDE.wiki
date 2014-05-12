@@ -8,7 +8,7 @@ The ```noexcept``` qualifier should be used on all constructors and assignment o
 
 # The rule of three, four, and five
 
-## Special function rules (C++11)
+## Special function rules (C++11) (from "Explicitly Defaulted and Deleted Functions." Microsoft Developer Network. Microsoft. 11 May 2014 <http://msdn.microsoft.com/en-us/library/dn457344.aspx>.)
 
 * If any constructor is explicitly declared, then no default constructor is automatically generated.
 * If a virtual destructor is explicitly declared, then no default destructor is automatically generated.
