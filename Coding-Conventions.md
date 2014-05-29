@@ -77,14 +77,14 @@ As a rule of thumb, the assignment operator for each class should be written to 
 ```cpp
 struct C {
     C &operator=(const C &that) {
-        // do stuff
+        // Do some stuff...
         return *this;
     }
 };
 
 int main() {
     C c;
-    C{} = c; // Assign to rvalue! Did we want to do this?
+    C{} = c; // Assign to rvalue! Did we really mean to do this?
     return 0;
 }
 ```
