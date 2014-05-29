@@ -72,7 +72,7 @@ Classes that are not meant for resource management (i.e., no non-empty destructo
 
 ## Explicit lvalue assignment operator
 
-As a rule of thumb, the assignment operator for each class should be written to explicitly disallow for assignment to an rvalue. The following code compiles without a hitch:
+As a rule of thumb, the assignment operator for each class should be written to explicitly disallow for assignment to an rvalue. To see why, note that the following code compiles without a hitch:
 
 ```cpp
 struct C {
@@ -84,18 +84,18 @@ struct C {
 
 int main() {
     C c;
-    C{} = c; // Assign to rvalue!
+    C{} = c; // Assign to rvalue! Did we want to do this?
     return 0;
 }
 ```
 
-However, it is seldom the case that the user wants to assign to an rvalue. Therefore, it is recommended instead to use the function signature
+It is seldom the case that the user wants to assign to an rvalue, and as such (at least most of the time), the user should expect a compile-time error. Therefore, it is generally recommended to use the function signature
 
 ```cpp
-C &operator=(const C &that) &
+C &operator=(const C &that) &;
 ```
 
-instead. This has an effect equivalent to explicitly deleting the rvalue assignment operator by
+instead. Without the presence of the corresponding rvalue function, this has an effect equivalent to explicitly deleting the rvalue assignment operator by
 
 ```cpp
 C &operator=(const C &that) && = delete;
