@@ -2,10 +2,6 @@
 
 This document outlines coding conventions used in the QuantPDE library. QuantPDE assumes C++11. As such, C++14 should be avoided if possible (especially in Core routines).
 
-# ```noexcept``` qualifier
-
-The ```noexcept``` qualifier should be used on all constructors and assignment operators (when applicable). Throwing exceptions on construction and assignment should be avoided if possible.
-
 # The rule of three, four, and five
 
 ## Explicitly Defaulted and Deleted Functions
@@ -70,6 +66,10 @@ For resource-managing classes you can define the copy constructor and copy assig
 
 Classes that are not meant for resource management (i.e., no non-empty destructor) or subtype polymorphism (i.e., no virtual destructor) should declare none of the five special member functions; they will all be auto-generated and behave correct and fast.
 
+## ```noexcept``` qualifier
+
+The ```noexcept``` qualifier should be used on all constructors and assignment operators (when applicable). Throwing exceptions on construction and assignment should be avoided if possible.
+
 ## Explicit lvalue assignment operator
 
 As a rule of thumb, the assignment operator for each class should be written to explicitly disallow for assignment to an rvalue. To see why, note that the following code compiles without a hitch:
@@ -107,7 +107,7 @@ Naturally, when one wants to delete the assignment operator entirely, there is n
 C &operator=(const C &that) = delete;
 ```
 
-## Passing by const reference only
+# Passing by const reference only
 
 Consider the following classes:
 
