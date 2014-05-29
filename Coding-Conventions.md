@@ -131,9 +131,9 @@ int main() {
     C c1( x );
     c.f(); // Works as desired
 
-    C c( X{} );
+    C c2( X{} );
     // X{} will have been destroyed by now!
-    c.f(); // Undefined behaviour :-(
+    c2.f(); // Undefined behaviour :-(
 }
 ```
 
