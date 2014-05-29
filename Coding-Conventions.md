@@ -66,7 +66,7 @@ A bit annoying, but probably better than the alternative (automatic generation o
 
 In contrast to the Rule of the Big Three, where failing to adhere to the rule can cause serious damage, not explicitly declaring the move constructor and move assignment operator is generally fine but often suboptimal with respect to efficiency. As mentioned above, move constructor and move assignment operators are only generated if there is no explicitly declared copy constructor, copy assignment operator or destructor. This is not symmetric to the traditional C++03 behavior with respect to auto-generation of copy constructor and copy assignment operator, but is much safer. So the possibility to define move constructors and move assignment operators is very useful and creates new possibilities (purely movable classes), but classes that adhere to the C++03 Rule of the Big Three will still be fine.
 
-For resource-managing classes you can define the copy constructor and copy assignment operator as deleted (which counts as definition) if the underlying resource cannot be copied. Often you still want move constructor and move assignment operator. Copy and move assignment operators will often be implemented using swap, as in C++03. If you have a move constructor and move assignment operator, specializing std::swap will become unimportant because the generic std::swap uses the move constructor and move assignment operator if available, and that should be fast enough.
+For resource-managing classes you can define the copy constructor and copy assignment operator as deleted (which counts as definition) if the underlying resource cannot be copied. Often you still want move constructor and move assignment operator. Copy and move assignment operators will often be implemented using swap, as in C++03. If you have a move constructor and move assignment operator, specializing ```std::swap``` will become unimportant because the generic ```std::swap``` uses the move constructor and move assignment operator if available, and that should be fast enough.
 
 Classes that are not meant for resource management (i.e., no non-empty destructor) or subtype polymorphism (i.e., no virtual destructor) should declare none of the five special member functions; they will all be auto-generated and behave correct and fast.
 
@@ -106,3 +106,43 @@ Naturally, when one wants to delete the assignment operator entirely, there is n
 ```cpp
 C &operator=(const C &that) = delete;
 ```
+
+### Passing by const reference only
+
+Consider the following classes:
+
+```cpp
+class C {
+    const X *x;
+public:
+    C(const X &x) : x(&x) {
+    }
+    void f() const {
+        x->g(); // g is of type void (X::*)() const
+    }
+};
+```
+
+The semantics of this class are simple. A reference to an object of type ```X``` is provided in the construction of ```C```. Clearly, the semantics of ```C``` are such that it should not be constructed with an rvalue, as demonstrated by the following example:
+
+```cpp
+int main() {
+    X x;
+    C c1( x );
+    c.f(); // Works as desired
+
+    C c( X{} );
+    // X{} will have been destroyed by now!
+    c.f(); // Undefined behaviour :-(
+}
+```
+
+To circumvent this problem, one should instead use the following constructor (in lieu of the one above) to disallow for rvalue references:
+
+```cpp
+template <typename T>
+C(T &x) : x(&x) {
+}
+```
+
+Now, if we try to compile ```C c( X{} )```, the compiler should produce a complaint about a lack of constructor satisfying those requirements.
