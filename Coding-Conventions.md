@@ -45,7 +45,7 @@ Usually, one of the following sets of special member functions is sensible:
 Note that move constructor and move assignment operator won't be generated for a class that explicitly declares any of the other special member functions, that copy constructor and copy assignment operator won't be generated for a class that explicitly declares a move constructor or move assignment operator, and that a class with a explicitly declared destructor and implicitly defined copy constructor or implicitly defined copy assignment operator is considered deprecated. In particular, the following perfectly valid C++03 polymorphic base class
 
 ```cpp
-class C {
+struct C {
     virtual ~C() { }   // allow subtype polymorphism
 };
 ```
@@ -53,7 +53,7 @@ class C {
 should be rewritten as follows:
 
 ```cpp
-class C {
+struct C {
     C(const C&) = default;
     C(C&&) = default;
     C& operator=(const C&) & = default;
@@ -69,3 +69,40 @@ In contrast to the Rule of the Big Three, where failing to adhere to the rule ca
 For resource-managing classes you can define the copy constructor and copy assignment operator as deleted (which counts as definition) if the underlying resource cannot be copied. Often you still want move constructor and move assignment operator. Copy and move assignment operators will often be implemented using swap, as in C++03. If you have a move constructor and move assignment operator, specializing std::swap will become unimportant because the generic std::swap uses the move constructor and move assignment operator if available, and that should be fast enough.
 
 Classes that are not meant for resource management (i.e., no non-empty destructor) or subtype polymorphism (i.e., no virtual destructor) should declare none of the five special member functions; they will all be auto-generated and behave correct and fast.
+
+## Explicit lvalue assignment operator
+
+As a rule of thumb, the assignment operator for each class should be written to explicitly disallow for assignment to an rvalue. The following code compiles without a hitch:
+
+```cpp
+struct C {
+    C &operator=(const C &that) {
+        // do stuff
+        return *this;
+    }
+};
+
+int main() {
+    C c;
+    C{} = c; // Assign to rvalue!
+    return 0;
+}
+```
+
+However, it is seldom the case that the user wants to assign to an rvalue. Therefore, it is recommended instead to use the function signature
+
+```cpp
+C &operator=(const C &that) &
+```
+
+instead. This has an effect equivalent to explicitly deleting the rvalue assignment operator by
+
+```cpp
+C &operator=(const C &that) && = delete;
+```
+
+Naturally, when one wants to delete the assignment operator entirely, there is no need to distinguish between lvalues and rvalues:
+
+```cpp
+C &operator=(const C &that) = delete;
+```
