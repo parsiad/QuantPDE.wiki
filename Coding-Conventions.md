@@ -221,7 +221,9 @@ int main() {
 }
 ```
 
-It is unfair to expect the user to know in advance when anonymous resources (such as the above) need to be freed. However, it is easy to fix the above model by using ```std::unique_ptr```:
+It is unfair to expect the user to know in advance when anonymous resources (such as the above) need to be freed. There are two solutions to this problem.
+
+## Using ```std::unique_ptr```
 
 ```cpp
 struct AdoptionCentre {
@@ -255,6 +257,81 @@ int main() {
 
     std::unique_ptr<Animal> animal = adoptionCentre.animal();
     animal->speak();
+    // No need to explicitly delete anything; the underlying
+    // pointer is deleted when animal goes out of scope
+
+    delete adoptionCentre;
+
+    return 0;
+}
+```
+
+## Using a wrapper class
+
+```cpp
+class AdoptedAnimal {
+
+    std::unique_ptr<Animal> animal;
+
+public:
+
+    AdoptedAnimal(std::unique_ptr<Animal> animal)
+            : animal( std::move(animal) ) {
+    }
+
+    // No copies allowed!
+    AdoptedAnimal(const AdoptedAnimal &that) = delete;
+    AdoptedAnimal &operator=(const AdoptedAnimal &that) = delete;
+
+    AdoptedAnimal(AdoptedAnimal &&that)
+            : animal( std::move(that.animal) ) {
+    }
+
+    AdoptedAnimal &operator=(AdoptedAnimal &&that) {
+        animal = std::move(that.animal);
+        return *this;
+    }
+
+    void speak() {
+        animal->speak();
+    }
+};
+```
+
+Our Adoption classes become:
+
+```cpp
+struct AdoptionCentre {
+    virtual ~AdoptionCentre() {
+    }
+
+    AdoptionCentre(const AdoptionCentre &that) = delete;
+    AdoptionCentre &operator=(const AdoptionCentre &that) = delete;
+
+    virtual AdoptedAnimal animal();
+};
+
+struct CatAdoptionCentre : public AdoptionCentre {
+    virtual AdoptedAnimal animal() {
+        return AdoptedAnimal( std::unique_ptr<Animal>(new Cat) );
+    }
+};
+
+struct DogAdoptionCentre : public AdoptionCentre {
+    virtual AdoptedAnimal animal() {
+        return AdoptedAnimal( std::unique_ptr<Animal>(new Dog) );
+    }
+};
+```
+
+The benefit of this approach is that the user never needs to use ```std::unique_ptr```:
+
+```cpp
+int main() {
+    AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
+
+    AdoptedAnimal animal = adoptionCentre.animal();
+    animal.speak();
     // No need to explicitly delete anything; the underlying
     // pointer is deleted when animal goes out of scope
 
