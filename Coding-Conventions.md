@@ -152,3 +152,111 @@ C(T &x) : x(&x) {
 ```
 
 Now, if we try to compile ```C c( X{} )```, the compiler should produce a complaint about a lack of constructor satisfying those requirements.
+
+# Returning polymorphic instances
+
+Consider the following example:
+
+```cpp
+struct Animal {
+    virtual ~Animal() {
+    }
+
+    Animal(const Animal &that) = delete;
+    Animal &operator=(const Animal &that) = delete;
+
+    virtual void speak() const = 0;
+};
+
+struct Cat : public Animal {
+    virtual void speak() const {
+        cout << "Meow" << endl;
+    }
+}
+
+struct Dog : public Animal {
+    virtual void speak() const {
+        cout << "Woof" << endl;
+    }
+}
+
+struct AdoptionCentre {
+    virtual ~AdoptionCentre() {
+    }
+
+    AdoptionCentre(const AdoptionCentre &that) = delete;
+    AdoptionCentre &operator=(const AdoptionCentre &that) = delete;
+
+    virtual Animal *animal();
+};
+
+struct CatAdoptionCentre : public AdoptionCentre {
+    virtual Animal *animal() {
+        return new Cat;
+    }
+};
+
+struct DogAdoptionCentre : public AdoptionCentre {
+    virtual Animal *animal() {
+        return new Dog;
+    }
+};
+```
+
+The problem with this code is that as a user calling ```c()```, it is not obvious whether or not one should delete the pointer after return. An example of proper use of the above code is as follows:
+
+```cpp
+int main() {
+    AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
+    Animal *animal = adoptionCentre.animal();
+
+    animal->speak();
+
+    delete animal; // The user never explicitly used the new keyword on animal!
+    delete adoptionCentre;
+
+    return 0;
+}
+```
+
+It is unfair to expect the user to know in advance when anonymous resources (such as the above) need to be freed. However, it is easy to fix the above model by using ```std::unique_ptr```:
+
+```cpp
+struct AdoptionCentre {
+    virtual ~AdoptionCentre() {
+    }
+
+    AdoptionCentre(const AdoptionCentre &that) = delete;
+    AdoptionCentre &operator=(const AdoptionCentre &that) = delete;
+
+    virtual std::unique_ptr<Animal> animal();
+};
+
+struct CatAdoptionCentre : public AdoptionCentre {
+    virtual std::unique_ptr<Animal> animal() {
+        return std::unique_ptr<Animal>(new Cat);
+    }
+};
+
+struct DogAdoptionCentre : public AdoptionCentre {
+    virtual std::unique_ptr<Animal> animal() {
+        return std::unique_ptr<Animal>(new Dog);
+    }
+};
+```
+
+This revised code can be used as follows:
+
+```cpp
+int main() {
+    AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
+    std::unique_ptr<Animal> animal = adoptionCentre.animal();
+
+    animal->speak();
+
+    // No need to explicitly delete animal
+    delete adoptionCentre;
+
+    return 0;
+}
+```
