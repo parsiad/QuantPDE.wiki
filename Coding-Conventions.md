@@ -170,13 +170,13 @@ struct Animal {
 
 struct Cat : public Animal {
     virtual void speak() const {
-        cout << "Meow" << endl;
+        std::cout << "Meow" << std::endl;
     }
 }
 
 struct Dog : public Animal {
     virtual void speak() const {
-        cout << "Woof" << endl;
+        std::cout << "Woof" << std::endl;
     }
 }
 
