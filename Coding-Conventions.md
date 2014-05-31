@@ -326,7 +326,7 @@ struct DogAdoptionCentre : public AdoptionCentre {
 };
 ```
 
-The benefit of this approach is that the user never needs to use ```std::unique_ptr```:
+The benefit of this approach is that the user is not exposed to ```std::unique_ptr```:
 
 ```cpp
 int main() {
