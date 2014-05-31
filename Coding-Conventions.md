@@ -297,7 +297,7 @@ public:
 };
 ```
 
-Our Adoption classes become:
+Our adoption classes become:
 
 ```cpp
 struct AdoptionCentre {
