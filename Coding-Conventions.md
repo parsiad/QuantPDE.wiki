@@ -187,33 +187,31 @@ struct AdoptionCentre {
     AdoptionCentre(const AdoptionCentre &that) = delete;
     AdoptionCentre &operator=(const AdoptionCentre &that) = delete;
 
-    virtual Animal *animal();
+    virtual Animal *adopt();
 };
 
 struct CatAdoptionCentre : public AdoptionCentre {
-    virtual Animal *animal() {
+    virtual Animal *adopt() {
         return new Cat;
     }
 };
 
 struct DogAdoptionCentre : public AdoptionCentre {
-    virtual Animal *animal() {
+    virtual Animal *adopt() {
         return new Dog;
     }
 };
 ```
 
-The problem with this code is that as a user calling ```c()```, it is not obvious whether or not one should delete the pointer after return. An example of proper use of the above code is as follows:
+The problem with this code is the user is expected to delete the resource returned by ```adopt()```. An example of proper use of the above code is as follows:
 
 ```cpp
 int main() {
     AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
 
-    Animal *animal = adoptionCentre.animal();
+    Animal *animal = adoptionCentre.adopt();
     animal->speak();
-    delete animal;
-    // The user never explicitly used the new keyword on animal,
-    // but they are expected to delete it. This is bad design!
+    delete animal; // Bad design :-(
 
     delete adoptionCentre;
 
@@ -235,17 +233,17 @@ struct AdoptionCentre {
     AdoptionCentre(const AdoptionCentre &that) = delete;
     AdoptionCentre &operator=(const AdoptionCentre &that) = delete;
 
-    virtual AnimalPointer animal();
+    virtual AnimalPointer adopt();
 };
 
 struct CatAdoptionCentre : public AdoptionCentre {
-    virtual AnimalPointer animal() {
+    virtual AnimalPointer adopt() {
         return AnimalPointer(new Cat);
     }
 };
 
 struct DogAdoptionCentre : public AdoptionCentre {
-    virtual AnimalPointer animal() {
+    virtual AnimalPointer adopt() {
         return AnimalPointer(new Dog);
     }
 };
@@ -257,10 +255,9 @@ This revised code can be used as follows:
 int main() {
     AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
 
-    AnimalPointer animal = adoptionCentre.animal();
+    AnimalPointer animal = adoptionCentre.adopt();
     animal->speak();
-    // No need to explicitly delete anything; the underlying
-    // pointer is deleted when animal goes out of scope
+    // Pointer is deleted when animal goes out of scope :-)
 
     delete adoptionCentre;
 
@@ -310,17 +307,17 @@ struct AdoptionCentre {
     AdoptionCentre(const AdoptionCentre &that) = delete;
     AdoptionCentre &operator=(const AdoptionCentre &that) = delete;
 
-    virtual AdoptedAnimal animal();
+    virtual AdoptedAnimal adopt();
 };
 
 struct CatAdoptionCentre : public AdoptionCentre {
-    virtual AdoptedAnimal animal() {
+    virtual AdoptedAnimal adopt() {
         return AdoptedAnimal( std::unique_ptr<Animal>(new Cat) );
     }
 };
 
 struct DogAdoptionCentre : public AdoptionCentre {
-    virtual AdoptedAnimal animal() {
+    virtual AdoptedAnimal adopt() {
         return AdoptedAnimal( std::unique_ptr<Animal>(new Dog) );
     }
 };
@@ -332,10 +329,8 @@ The benefit of this approach is that the user is not exposed to ```std::unique_p
 int main() {
     AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
 
-    AdoptedAnimal animal = adoptionCentre.animal();
+    AdoptedAnimal animal = adoptionCentre.adopt();
     animal.speak();
-    // No need to explicitly delete anything; the underlying
-    // pointer is deleted when animal goes out of scope
 
     delete adoptionCentre;
 
