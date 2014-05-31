@@ -340,3 +340,5 @@ int main() {
     return 0;
 }
 ```
+
+However, extra work is required in creating the wrapper class.
