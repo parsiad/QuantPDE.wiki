@@ -226,7 +226,7 @@ It is unfair to expect the user to know in advance when anonymous resources (suc
 ## Using ```std::unique_ptr```
 
 ```cpp
-typedef std::unique_ptr<Animal> AdoptedAnimal;
+typedef std::unique_ptr<Animal> AnimalPointer;
 
 struct AdoptionCentre {
     virtual ~AdoptionCentre() {
@@ -235,18 +235,18 @@ struct AdoptionCentre {
     AdoptionCentre(const AdoptionCentre &that) = delete;
     AdoptionCentre &operator=(const AdoptionCentre &that) = delete;
 
-    virtual AdoptedAnimal animal();
+    virtual AnimalPointer animal();
 };
 
 struct CatAdoptionCentre : public AdoptionCentre {
-    virtual AdoptedAnimal animal() {
-        return AdoptedAnimal(new Cat);
+    virtual AnimalPointer animal() {
+        return AnimalPointer(new Cat);
     }
 };
 
 struct DogAdoptionCentre : public AdoptionCentre {
-    virtual AdoptedAnimal animal() {
-        return AdoptedAnimal(new Dog);
+    virtual AnimalPointer animal() {
+        return AnimalPointer(new Dog);
     }
 };
 ```
@@ -257,7 +257,7 @@ This revised code can be used as follows:
 int main() {
     AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
 
-    AdoptedAnimal animal = adoptionCentre.animal();
+    AnimalPointer animal = adoptionCentre.animal();
     animal->speak();
     // No need to explicitly delete anything; the underlying
     // pointer is deleted when animal goes out of scope
