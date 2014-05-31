@@ -208,11 +208,13 @@ The problem with this code is that as a user calling ```c()```, it is not obviou
 ```cpp
 int main() {
     AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
+
     Animal *animal = adoptionCentre.animal();
-
     animal->speak();
+    delete animal;
+    // The user never explicitly used the new keyword on animal,
+    // but they are expected to delete it. This is bad design!
 
-    delete animal; // The user never explicitly used the new keyword on animal!
     delete adoptionCentre;
 
     return 0;
@@ -250,11 +252,12 @@ This revised code can be used as follows:
 ```cpp
 int main() {
     AdoptionCentre *adoptionCentre = new DogAdoptionCentre;
+
     std::unique_ptr<Animal> animal = adoptionCentre.animal();
-
     animal->speak();
+    // No need to explicitly delete anything; the underlying
+    // pointer is deleted when animal goes out of scope
 
-    // No need to explicitly delete animal
     delete adoptionCentre;
 
     return 0;
