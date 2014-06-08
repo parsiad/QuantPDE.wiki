@@ -25,7 +25,7 @@ Axis X { 0., 1., 2., 3., 4., 5. };
 Axis Y { 0., 25., 50., 75., 100. };
 
 // Create a rectilinear grid consisting of 6 * 5 = 30 nodes
-Grid2d G(X, Y);
+RectilinearGrid2 G(X, Y);
 ```
 
 Grids can be of arbitrary dimension via the use of the ```GridXd``` type. For low dimensional grids, the corresponding low-dimensional type (e.g. ```Grid1d```, ```Grid2d```, etc.) should always be used in lieu of ```GridXd```, as the latter provides more flexibility at the cost of performance.
@@ -38,7 +38,7 @@ When solving a high-dimensional problem (i.e. > 1), it is necessary to unroll th
 
 ```cpp
 // Create a 2-dimensional grid
-Grid2d G(X, Y); // X and Y are of type Axis
+RectilinearGrid2 G(X, Y); // X and Y are of type Axis
 
 Vector v = G.vector();
 for(Index i = 0; i < X.size(); i++) {
@@ -55,25 +55,13 @@ As this is tedious work (especially in higher-dimensions), QuantPDE provides a m
 // Create an accessor to the vector
 auto v_G = G.accessor(v);
 
-for(Index i = 0; i < X.size(); i++) {
-    for(Index j = 0; j < Y.size(); j++) {
-        // v_{i, j} = X_i * Y_j
-        v_G(i, j) = X(i) * Y(j);
-    }
-}
-```
+for(auto v_xy : G.accessor(v)) {
+    // Get the coordinates associated with this node
+    auto xy = &v_xy; // xy is of type std::array<Real, 2>
+    Real x = xy[0], y = xy[1];
 
-Alternatively, one can also use accessors as iterable objects to accomplish the same goal:
-
-```cpp
-// Foreach loop over the elements in the vector
-for(auto v_ij : G.accessor(v)) {
-        // Get the indices i and j associated with this node
-        auto ij = &v_ij;
-        Index i = ij[0], j = ij[1];
-
-        // Set the value at this node
-        *v_ij = X(i) * Y(j);
+    // Set the value at this node
+    v_xy = x * y;
 }
 ```
 
@@ -87,15 +75,12 @@ Similarly, QuantPDE provides an easy way to index into matrices when the underly
 
 ```cpp
 // Create a 2-dimensional grid
-Grid2d G(X, Y);
+RectilinearGrid2 G(X, Y);
 Index m = X.size();
 Index n = Y.size();
 
-// Create a matrix with 1 nonzero element reserved per row
-Matrix M = G.matrix();
-M.reserve(IntegerVector::Constant(G.size(), 4));
-
-auto M_G = G.accessor(M);
+// Create a matrix with 4 nonzero elements reserved per row
+auto M_G = G.builder( IntegerVector::Constant(G.size(), 4) );
 
 // Branching inside the loop is expensive and should be eliminated
 // in production code
@@ -113,5 +98,7 @@ for(Index i = 0; i < m; i++) {
 // assigned a value to this position:
 // M_G(0, 0, 0, 0) = 4.;
 
-M.makeCompressed();
+// This should only be called once; calling this twice results in
+// undefined behaviour
+Matrix M = M_G.matrix();
 ```
