@@ -50,9 +50,9 @@ should be rewritten as follows:
 
 ```cpp
 struct C {
-    C(C const &) = default;
+    C(const C &) = default;
     C(C &&) = default;
-    C &operator=(C const &) & = default;
+    C &operator=(const C &) & = default;
     C &operator=(C &&) & = default;
     virtual ~C() { }
 };
@@ -76,7 +76,7 @@ As a rule of thumb, the assignment operator for each class should be written to 
 
 ```cpp
 struct C {
-    C &operator=(C const &that) {
+    C &operator=(const C &that) {
         // Do some stuff...
         return *this;
     }
@@ -92,13 +92,13 @@ int main() {
 It is seldom the case that the user wants to assign to an rvalue, and as such (at least most of the time), the user should expect a compile-time error. Therefore, it is generally recommended to use the function signature
 
 ```cpp
-C &operator=(C const &that) &;
+C &operator=(const C &that) &;
 ```
 
 instead. Without the presence of the corresponding rvalue function, this has an effect equivalent to explicitly deleting the rvalue assignment operator by
 
 ```cpp
-C &operator=(C const &that) && = delete;
+C &operator=(const C &that) && = delete;
 ```
 
 Naturally, when one wants to delete the assignment operator entirely, there is no need to distinguish between lvalues and rvalues:
@@ -113,13 +113,13 @@ Consider the following struct:
 
 ```cpp
 struct C {
-    X const * const x;
+    const X * const x;
 
-    C(X const &x) : x(&x) {
+    C(const X &x) : x(&x) {
     }
 
-    C(C const &) = delete;
-    C &operator=(C const &) = delete;
+    C(const C &) = delete;
+    C &operator=(const C &) = delete;
 
     void f() const {
         x->g(); // g is of type void (X::*)() const
