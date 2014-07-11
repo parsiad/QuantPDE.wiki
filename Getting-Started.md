@@ -42,6 +42,10 @@ using namespace QuantPDE::Modules;
 using namespace std;
 ```
 
+To take advantage of as much compile-time auto-vectorization as possible, the Core QuantPDE routines are not compiled (and hence there is nothing to link to when you are writing code that uses the Core QuantPDE routines).
+
+> **Technical note:** In the future, QuantPDE will be bundled with particular pricing routines for particular common and exotic options. These will need to be linked.
+
 ### Creating a spatial grid
 
 Next, we create a spatial grid upon which the PDE is solved. Future versions of QuantPDE will include provisions to automatically generate grids (e.g. based on contract features such as the strike price, etc.). For now, we use a grid that is hand-picked to place many nodes near the strike price ```K = 100```.
@@ -236,11 +240,7 @@ for(int e = 0; e < E; e++) {
 
 ***
 
-# More details
-
-## Linking (or a lack thereof)
-
-To take advantage of as much compile-time auto-vectorization as possible, the Core QuantPDE routines are not compiled (and hence there is nothing to link to when you are writing code that uses the Core QuantPDE routines). Simply start with:
+# Matrices and vectors
 
 ```cpp
 #include <QuantPDE/Core>
