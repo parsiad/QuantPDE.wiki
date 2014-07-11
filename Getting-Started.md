@@ -19,6 +19,8 @@ Several option-pricing examples can be found in the ```test``` directory bundled
 
 ## Tutorial: Pricing a Bermudan put with a local volatility function
 
+> **Notes:** If you are looking to launch your first application using QuantPDE as quickly as possible, try reading this tutorial once omitting any text seen in this typeface, while simultaneously implementing the application using the code provided. Come back and read these blurbs when you feel ready! 
+
 A Bermudan option is one that gives its holder **the right to exercise a finite number of times** (the name is a pun: Bermuda, a British overseas territory, is somewhat American and somewhat European). In this tutorial, we show you how to price a Bermudan put with a **local volatility function**.
 
 > **Technical note:** Local volatility is a technical term meaning that the volatility of the assets is a function of their value and time. The vanilla Black-Scholes model assumes constant volatility (see https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_equation#Derivation).
@@ -63,6 +65,10 @@ RectilinearGrid1 grid(
 	}
 );
 ```
+
+> **Templates and the curse of dimensionality:** If a typename in QuantPDE has an integer as a suffix (e.g. ```RectilinearGrid1```), that integer refers to the type's dimensionality. As a general rule of thumb, everything in the Core library is templated such that problems of arbitrary dimension can be solved. ```RectilinearGrid1``` is a ```typedef``` for ```RectilinearGrid<1>```.
+
+> It should be noted, however, that PDEs of dimension greater than 3 are often prohibitively expensive to solve. This exponential increase in complexity per added dimension is sometimes referred to as _the curse of dimensionality_.
 
 > **Technical note:** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution.
 
