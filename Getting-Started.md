@@ -4,7 +4,20 @@ QuantPDE is a high-performance, open-source, C++(>=11) library for pricing deriv
 
 **Warning: QuantPDE is still in its infancy! As such, this Wiki is currently incomplete, and function/variable names are subject to change. However, if you happen to be an interested developer/practitioner, we encourage you to tinker :-)**
 
-# Tutorial: Pricing a Bermudan put with a local volatility function
+# Examples
+
+Several option-pricing examples can be found in the ```test``` directory bundled with QuantPDE:
+
+1. [Vanilla Bermudan put](https://github.com/parsiad/QuantPDE/blob/master/test/bermudan_put.cpp)
+2. [European call with jumps](https://github.com/parsiad/QuantPDE/blob/master/test/jump_diffusion.cpp)
+3. [Unequal borrowing/lending rates in a European straddle option](https://github.com/parsiad/QuantPDE/blob/master/test/unequal_borrowing_lending_rates.cpp)
+4. [A convergence table for European/American puts/calls](https://github.com/parsiad/QuantPDE/blob/master/test/vanilla_convergence_table.cpp)
+
+> **Technical note:** The jump-diffusion in the library used in example (2) uses an explicit evaluation of the correlation integral appearing in the partial integro-differential equation (PIDE) uses the method described in  _d'Halluin, Yann, Peter A. Forsyth, and Kenneth R. Vetzal. "Robust numerical methods for contingent claims under jump diffusion processes." IMA Journal of Numerical Analysis 25.1 (2005): 87-112_.
+
+> **Technical note:** The American option valuation technique used in example (4) uses the penalty method described in _d’Halluin, Yann, Peter A. Forsyth, and George Labahn. "A penalty method for American options with jump diffusion processes." Numerische Mathematik 97.2 (2004): 321-352_.
+
+## Tutorial: Pricing a Bermudan put with a local volatility function
 
 A Bermudan option is one that gives its holder **the right to exercise a finite number of times** (the name is a pun: Bermuda, a British overseas territory, is somewhat American and somewhat European). In this tutorial, we show you how to price a Bermudan put with a **local volatility function**.
 
@@ -88,9 +101,9 @@ for(int e = 0; e < E; e++) {
 }
 ```
 
-Between exercise times, we solve the underlying PDE using a backward differentiation formula of order 2 (see https://en.wikipedia.org/wiki/Backward_differentiation_formula) that begins by solving from the expiry time to the initial time (recall that option pricing is often formulated as a dynamic programming problem; see https://en.wikipedia.org/wiki/Dynamic_programming and https://en.wikipedia.org/wiki/Hamilton%E2%80%93Jacobi%E2%80%93Bellman_equation). We use ```QuantPDE::Modules::BlackScholes``` to capture the "evolution" of the option price.
+> **Technical note:** Between exercise times, we solve the underlying PDE using a backward differentiation formula of order two (see https://en.wikipedia.org/wiki/Backward_differentiation_formula) that begins by solving from the expiry time to the initial time (recall that option pricing is often formulated as a dynamic programming problem; see https://en.wikipedia.org/wiki/Dynamic_programming and https://en.wikipedia.org/wiki/Hamilton%E2%80%93Jacobi%E2%80%93Bellman_equation). We use ```QuantPDE::Modules::BlackScholes``` to capture the "evolution" of the option price.
 
-The particular local volatility function we use is of the form ```alpha / S```. The interest rate is constant. In other words, under the risk-neutral measure, ```dS = rS dt + alpha dZ``` (```Z``` denotes a Wiener process, and the equation should be interpreted in the usual Ito integral equation sense; see https://en.wikipedia.org/wiki/Stochastic_differential#Use_in_probability_and_mathematical_finance).
+The particular local volatility function we use is of the form ```alpha / S```. The interest rate is constant. In other words, under the risk-neutral measure, ```dS = r S dt + alpha dZ``` (```Z``` denotes a Wiener process, and the equation should be interpreted in the usual Ito integral equation sense; see https://en.wikipedia.org/wiki/Stochastic_differential#Use_in_probability_and_mathematical_finance).
 
 ```cpp
 // Interest rate
@@ -107,16 +120,16 @@ const Real q = 0.;
 // Black-Scholes operator
 BlackScholes bs(grid, r, v, q);
 
-// Backward-differentiation formula of order 2
+// Backward-differentiation formula of order two
 ReverseLinearBDFTwo bdf2(grid, bs);
 bdf2.setIteration(stepper);
 ```
 
-QuantPDE is able to recognize that the interest rate and dividend rate are constant, while the volatility function is local, but does not depend on time. Since all of the coefficients being passed to the Black-Scholes operator are not functions of time, **QuantPDE is smart enough to recognize that it only needs to factor the matrix appearing in the linear system (solved at every timestep) once, and solve each system using this saved factorization!** This results in large speed boosts.
+> **QuantPDE optimizes your problem under-the-hood to squeeze as much speed out of your machine as possible!** In this example, QuantPDE is able to recognize that the interest rate and dividend rate are constant, while the volatility function is local, but does not depend on time. Since all of the coefficients being passed to the Black-Scholes operator are not functions of time, _QuantPDE is recognizes that it only needs to factor the matrix appearing in the linear system once, and solve the linear systems occurring at every timestep using this saved factorization!_ This results in large speed boosts.
 
 Everything is good to go! All that remains to be done is to run the solver!
 
-**Technical note:** QuantPDE is not currently bundled with a tridiagonal solver (but will be in a future iteration). So, even though the resulting linear system is tridiagonal, the tutorial uses the biconjugate gradient stabilized method solver (see https://en.wikipedia.org/wiki/Biconjugate_gradient_stabilized_method).
+> **Technical note:** QuantPDE is not currently bundled with a tridiagonal solver (but will be in a future iteration). So, even though the resulting linear system is tridiagonal, the tutorial uses the biconjugate gradient stabilized method solver (see https://en.wikipedia.org/wiki/Biconjugate_gradient_stabilized_method).
 
 ```cpp
 // Linear system solver
@@ -148,11 +161,11 @@ RectilinearGrid1 printGrid( Axis::range(0., 10., 200.) );
 cout << accessor( printGrid, V );
 ```
 
-## Tutorial 2: American options with jumps
+> **Technical note: ** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution. The grid can be refined in-place by calling ```grid.refine( RectilinearGrid1::NewTickBetweenEachPair() );``` as many times as required.
 
-We evaluate the price of an American put option following a jump-diffusion process. The equations we are looking to solve are the usual variational inequalities:
+# More details
 
-# Linking (or a lack thereof)
+## Linking (or a lack thereof)
 
 To take advantage of as much compile-time auto-vectorization as possible, the Core QuantPDE routines are not compiled (and hence there is nothing to link to when you are writing code that uses the Core QuantPDE routines). Simply start with:
 
@@ -162,9 +175,9 @@ To take advantage of as much compile-time auto-vectorization as possible, the Co
 using namespace QuantPDE; // Everything lives in the QuantPDE namespace
 ```
 
-Pricing routines for particular derivatives, on the other hand, are compiled.
+> **Technical note:** In the future, QuantPDE will be bundled with particular pricing routines for particular common and exotic options. These will need to be linked.
 
-# Grids
+## Grids
 
 A Grid is a convenience class representing a rectilinear grid.
 
@@ -178,9 +191,9 @@ RectilinearGrid2 G(X, Y);
 
 Grids can be of arbitrary dimension via the use of the ```GridXd``` type. For low dimensional grids, the corresponding low-dimensional type (e.g. ```Grid1d```, ```Grid2d```, etc.) should always be used in lieu of ```GridXd```, as the latter provides more flexibility at the cost of performance.
 
-# Unrolling
+## Unrolling
 
-## Vectors
+### Vectors
 
 When solving a high-dimensional problem (i.e. > 1), it is necessary to unroll the numerical solution into a single vector in order to be able to pass it to a linear solver. For example, consider the following code:
 
@@ -217,7 +230,7 @@ The address-of operator ```&``` is used to retrieve the indices associated with 
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
 
-## Matrices (square)
+### Matrices (square)
 
 Similarly, QuantPDE provides an easy way to index into matrices when the underlying problem is high-dimensional. Currently, QuantPDE only supports row major orderings. The example below builds the discrete Laplace operator.
 
