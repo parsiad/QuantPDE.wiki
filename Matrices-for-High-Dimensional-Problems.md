@@ -1,8 +1,6 @@
-# Using matrices and vectors
+It is sometimes the case that you may need to write numerical code that goes beyond what is included in the Core routines and provided Modules (e.g. discretizing new operators, creating new solution methods, etc.). In this code, you will undoubtedly have to manipulate matrices and vectors. QuantPDE provides some simple indexing provisions for matrices and vectors in higher-dimensional domains.
 
-It is sometimes the case that you may need to write numerical code that goes beyond what is included in the Core routines and provided Modules (e.g. discretizing new operators, creating new solution methods, etc.). In this code, you will undoubtedly have to manipulate matrices and vectors.
-
-## Rectilinear grids
+# Rectilinear grids
 
 A RectilinearGrid is the simplest type of domain available in QuantPDE:
 
@@ -14,9 +12,9 @@ Axis Y { 0., 25., 50., 75., 100. };
 RectilinearGrid2 G(X, Y);
 ```
 
-## Unrolling
+# Unrolling
 
-### Vectors
+## Vectors
 
 When solving a high-dimensional problem (i.e. > 1), it is necessary to unroll the numerical solution into a single vector in order to be able to pass it to a linear solver. For example, consider the following code:
 
@@ -53,7 +51,7 @@ The address-of operator ```&``` is used to retrieve the indices associated with 
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
 
-### Matrices (square)
+## Matrices (square)
 
 Similarly, QuantPDE provides an easy way to index into matrices when the underlying problem is high-dimensional. Currently, QuantPDE only supports row major orderings. The example below builds the discrete Laplace operator.
 
