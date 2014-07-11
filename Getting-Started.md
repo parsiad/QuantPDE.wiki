@@ -146,7 +146,7 @@ ReverseLinearBDFTwo bdf2(grid, bs);
 bdf2.setIteration(stepper);
 ```
 
-> **QuantPDE optimizes your problem under-the-hood to squeeze as much speed out of your machine as possible!** In this example, QuantPDE is able to recognize that the interest rate and dividend rate are constant, while the volatility function is local, but does not depend on time. Since all of the coefficients being passed to the Black-Scholes operator are not functions of time, _QuantPDE is recognizes that it only needs to factor the matrix appearing in the linear system once, and solve the linear systems occurring at every timestep using this saved factorization!_ This results in large speed boosts.
+> **QuantPDE optimizes your problem under-the-hood to squeeze as much speed out of your machine as possible!** In this example, QuantPDE is able to recognize that the interest rate and dividend rate are constant, while the volatility function is local, but does not depend on time. Since all of the coefficients being passed to the Black-Scholes operator are not functions of time, _QuantPDE solves the linear systems occurring at every timestep using a single factorization of a matrix!_ This results in large speed boosts.
 
 ### Running the solver
 
