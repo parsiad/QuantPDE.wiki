@@ -76,7 +76,7 @@ RectilinearGrid1 grid(
 
 > PDEs of dimension greater than 3 are often prohibitively expensive to solve. This exponential increase in complexity per added dimension is sometimes referred to as _the curse of dimensionality_. Regardless, writing code for high-dimensional problems is identical to writing code for low-dimensional problems.
 
-> **Technical note:** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution.
+> **Technical note:** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution (generally speaking).
 
 > For example, the grid can be refined in-place by adding a new node between each adjacent nodes. This particular grid-refinement procedure can be performed by calling ```grid.refine( RectilinearGrid1::NewTickBetweenEachPair() );``` as many times as required.
 
