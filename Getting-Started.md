@@ -232,6 +232,8 @@ for(int e = 0; e < E; e++) {
 
 > **Technical note:** Note that the order of events at each exercise time is important! A contract whose underlying dividends are paid out before a holder's right to exercise is not the same as a contract whose underlying dividends are paid out after a holder's right to exercise. If we are modelling the former, the above code should be placed before the for-loop responsible for adding exercise events.
 
+***
+
 # More details
 
 ## Linking (or a lack thereof)
