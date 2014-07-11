@@ -196,6 +196,8 @@ RectilinearGrid1 printGrid( Axis::range(0., 10., 200.) );
 cout << accessor( printGrid, V );
 ```
 
+**Great work!** You've successfully written your first program in QuantPDE.
+
 ## The power of lambda expressions
 
 The above tutorial uses lambda expressions to describe the evolution of the option using simple mathematical notation:
