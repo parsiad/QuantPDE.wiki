@@ -78,7 +78,7 @@ RectilinearGrid1 grid(
 
 ### Payoffs (a first taste of QuantPDE's use of lambda expressions)
 
-Next, we create the payoff function for a put. QuantPDE makes heavy use of lambda functions (introduced in C++11) for rapid development.
+Next, we create the payoff function for a put. QuantPDE makes heavy use of lambda expressions (introduced in C++11) for rapid development.
 
 ```cpp
 // Strike price
