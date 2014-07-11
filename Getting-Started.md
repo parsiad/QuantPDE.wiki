@@ -196,6 +196,8 @@ cout << V(S0) << endl;
 We can even print a range of values!
 
 ```cpp
+// Axis::range(a, b, c) creates ticks a to c using a step-size of b
+// This is equivalent to the a:b:c notation used in MATLAB/Octave
 RectilinearGrid1 printGrid( Axis::range(0., 10., 200.) );
 cout << accessor( printGrid, V );
 ```
