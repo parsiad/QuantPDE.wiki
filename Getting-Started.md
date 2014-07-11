@@ -90,7 +90,7 @@ auto payoff = [K] (Real S) {
 };
 ```
 
-> **Technical note**: A lambda expression (a.k.a. lambda function, anonymous function) is a function definition that is not bound to an identifier (see https://en.wikipedia.org/wiki/Lambda_(programming)).
+> **Technical note**: A lambda expression (a.k.a. lambda function, anonymous function) is a function definition that is not bound to an identifier (see https://en.wikipedia.org/wiki/Lambda_(programming)#C.2B.2B_.28since_C.2B.2B11.29).
 
 ### Exercise events (a more refined taste)
 
