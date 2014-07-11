@@ -22,7 +22,10 @@ When solving a high-dimensional problem (i.e. > 1), it is necessary to unroll th
 // Create a 2-dimensional grid
 RectilinearGrid2 G(X, Y); // X and Y are of type Axis
 
+// Create a vector
 Vector v = G.vector();
+
+// Fill its components
 for(Index i = 0; i < X.size(); i++) {
     for(Index j = 0; j < Y.size(); j++) {
         // v_{i, j} = X_i * Y_j
@@ -34,7 +37,10 @@ for(Index i = 0; i < X.size(); i++) {
 As this is tedious work (especially in higher-dimensions), QuantPDE provides a mechanism to make indexing into an unrolled vector natural. 
 
 ```cpp
-// Create an accessor to the vector
+// Create a vector
+Vector v = G.vector();
+
+// Create an accessor to the vector v
 auto v_G = G.accessor(v);
 
 for(auto v_xy : G.accessor(v)) {
@@ -50,6 +56,21 @@ for(auto v_xy : G.accessor(v)) {
 The address-of operator ```&``` is used to retrieve the indices associated with the relevant node (the operator has a return type of ```const Index *index```). The dereference operator ```*```  retrieves a reference to the value in the vector associated with the relevant node (the operator has a return type of ```double &``` or ```double```, depending on the context).
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
+
+With lambda expressions, we can also accomplish the above by
+
+```cpp
+auto f = [] (Real x, Real y) {
+    return x * y;
+};
+
+// Take the image of f (i.e. f(G))
+Vector v = G.image(f);
+```
+
+This is generalized further by the class Map, which describes a mapping from a function to a vector whose components correspond to the nodes of say, a ```RectilinearGrid<N>``` (more generally, a ```Domain```).
+
+The template ```PointwiseMap<N>``` is a wrapper for the ```image``` function.
 
 ## Matrices (square)
 
