@@ -36,7 +36,7 @@ using namespace QuantPDE::Modules;
 using namespace std;
 ```
 
-Next, we create a spatial grid upon which the PDE is solved. Future versions of QuantPDE will include provisions to automatically generate grids (e.g. based on contract features such as the strike price, etc.).
+Next, we create a spatial grid upon which the PDE is solved. Future versions of QuantPDE will include provisions to automatically generate grids (e.g. based on contract features such as the strike price, etc.). For now, we use a grid that is hand-picked to place many nodes near the strike price ```K = 100```.
 
 ```cpp
 RectilinearGrid1 grid(
