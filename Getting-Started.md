@@ -2,8 +2,6 @@
 
 QuantPDE is a high-performance, open-source, C++(>=11) library for pricing derivatives.
 
-**Warning: QuantPDE is still in its infancy! As such, this Wiki is currently incomplete, and function/variable names are subject to change. However, if you happen to be an interested developer/practitioner, we encourage you to tinker :-)**
-
 # Examples
 
 Several option-pricing examples can be found in the ```test``` directory bundled with QuantPDE:
