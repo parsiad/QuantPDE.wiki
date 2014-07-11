@@ -116,7 +116,7 @@ const Real dt = 0.01;
 const int E = 10;
 
 // Relates the value of V- to V (see the above derivation)
-auto event = [K] (const Interpolant1 &V, Real S) {
+auto exerciseEvent = [K] (const Interpolant1 &V, Real S) {
 	return max( V(S) , K - S );
 };
 
@@ -128,7 +128,7 @@ for(int e = 0; e < E; e++) {
 	const te = T / E * e;
 
 	// Add the event
-	stepper.add(te, event, grid);
+	stepper.add(te, exerciseEvent, grid);
 }
 ```
 
