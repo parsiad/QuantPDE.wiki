@@ -57,7 +57,7 @@ The address-of operator ```&``` is used to retrieve the indices associated with 
 
 The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
 
-## It's easier with lambdas
+### It's easier with lambdas
 
 With lambda expressions, we can also accomplish the above by
 
