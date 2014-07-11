@@ -42,9 +42,9 @@ using namespace QuantPDE::Modules;
 using namespace std;
 ```
 
-To take advantage of as much compile-time auto-vectorization as possible, the Core QuantPDE routines are not compiled (and hence there is nothing to link to when you are writing code that uses the Core QuantPDE routines).
+To take advantage of as much compile-time auto-vectorization as possible, the Core and Modules routines are not compiled into objects (and hence there is nothing to link to!).
 
-> **Technical note:** In the future, QuantPDE will be bundled with particular pricing routines for particular common and exotic options. These will need to be linked.
+> **Technical note:** In the future, QuantPDE will be bundled with black-box pricing routines for particular contracts. These will be compiled, and linking will be necessary to use these routines.
 
 ### Creating a spatial grid
 
