@@ -37,6 +37,9 @@ for(Index i = 0; i < X.size(); i++) {
 As this is tedious work (especially in higher-dimensions), QuantPDE provides a mechanism to make indexing into an unrolled vector natural. 
 
 ```cpp
+// Create a 2-dimensional grid
+RectilinearGrid2 G(X, Y); // X and Y are of type Axis
+
 // Create a vector
 Vector v = G.vector();
 
@@ -59,14 +62,14 @@ The latter method is more useful when the dimension (i.e. number of axes) of the
 
 ### It's easier with lambdas
 
-With lambda expressions, we can also accomplish the above by
+With lambda expressions, we can also accomplish the above in a few lines of code:
 
 ```cpp
-auto f = [] (Real x, Real y) {
-    return x * y;
-};
+// Create a 2-dimensional grid
+RectilinearGrid2 G(X, Y); // X and Y are of type Axis
 
-// Take the image of f (i.e. f(G))
+// Take the image of f(x,y) = xy on G
+auto f = [] (Real x, Real y) { return x * y; };
 Vector v = G.image(f);
 ```
 
