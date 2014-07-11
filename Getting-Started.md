@@ -70,7 +70,7 @@ RectilinearGrid1 grid(
 
 > In the Core library, templates with dimension parameters come with easy-to-use ```typedef```s for dimensions one to three. For example, ```RectilinearGrid2``` and ```RectilinearGrid3``` are also available types.
 
-> It should be noted that PDEs of dimension greater than 3 are often prohibitively expensive to solve. This exponential increase in complexity per added dimension is sometimes referred to as _the curse of dimensionality_.
+> PDEs of dimension greater than 3 are often prohibitively expensive to solve. This exponential increase in complexity per added dimension is sometimes referred to as _the curse of dimensionality_. Regardless, should you wish to tackle increasingly high-dimensional problems, QuantPDE is happy to help.
 
 > **Technical note:** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution.
 
