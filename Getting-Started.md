@@ -21,7 +21,11 @@ Several option-pricing examples can be found in the ```test``` directory bundled
 
 A Bermudan option is one that gives its holder **the right to exercise a finite number of times** (the name is a pun: Bermuda, a British overseas territory, is somewhat American and somewhat European). In this tutorial, we show you how to price a Bermudan put with a **local volatility function**.
 
-The first thing we do is include QuantPDE and the associated modules that we are going to use. We also include a few other things we use in the tutorial.
+> **Technical note:** Local volatility is a technical term meaning that the volatility of the assets is a function of their value and time. The vanilla Black-Scholes model assumes constant volatility (see https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_equation#Derivation).
+
+### Including QuantPDE
+
+The first thing we do is include QuantPDE and the associated modules that we are going to use. We also include a few other things from the standard library (namespace ```std```) to be used in the tutorial.
 
 ```cpp
 #include <QuantPDE/Core>
@@ -35,6 +39,8 @@ using namespace QuantPDE::Modules;
 
 using namespace std;
 ```
+
+### Creating a spatial grid
 
 Next, we create a spatial grid upon which the PDE is solved. Future versions of QuantPDE will include provisions to automatically generate grids (e.g. based on contract features such as the strike price, etc.). For now, we use a grid that is hand-picked to place many nodes near the strike price ```K = 100```.
 
@@ -58,6 +64,12 @@ RectilinearGrid1 grid(
 );
 ```
 
+> **Technical note:** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution.
+
+> For example, the grid can be refined in-place by adding a new node between each adjacent nodes. This particular grid-refinement procedure can be performed by calling ```grid.refine( RectilinearGrid1::NewTickBetweenEachPair() );``` as many times as required.
+
+### Payoffs (a first taste of QuantPDE's use of lambda expressions)
+
 Next, we create the payoff function for a put. QuantPDE makes heavy use of lambda functions (introduced in C++11) for rapid development.
 
 ```cpp
@@ -68,7 +80,11 @@ const Real K = 100.;
 auto payoff = [K] (Real S) { return max(K - S, 0); };
 ```
 
+### Exercise events (a more refined taste)
+
 Now, for the fun part. We assume that the holder of the Bermudan option is given the right to exercise the option a finite number of (uniformly spaced) times.
+
+> **Derivation of exercise constraints:** Let ```te``` be an exercise time. At ```te```, the holder has the right to either exercise their contract or to continue holding it. Letting ```V-``` be the value of the option immediately before ```te``` (technically, as ```t->te-```) and ```V``` be the value of the option immediately after the exercise time (technically, as ```t->te+```). The price immediately before ```te``` should be the maximum of the continuation and exercise values: ```V-(S) = max( V(S), K - S, 0 ) = max( V(S), K - S )```. The last equality follows since ```V(S)``` is nonnegative (this is more involved to show, so you will have to take my word for it!).
 
 ```cpp
 // Initial time
@@ -83,27 +99,25 @@ const Real dt = 0.01;
 // Number of exercise times
 const int E = 10;
 
+// Relates the value of V- to V (see the above derivation)
+auto event = [K] (const Interpolant1 &V, Real S) {
+	return max( V(S) , K - S );
+};
+
 // Create ten uniformly spaced exercise times
 ReverseConstantStepper stepper(t0, T, dt);
 for(int e = 0; e < E; e++) {
-	stepper.add(
-		// Time at which the event takes place
-		T / E * e,
-		
-		// Take the maximum of the continuation and exercise values
-		[K] (const Interpolant1 &V, Real S) {
-			return max( V(S) , K - S );
-		},
+	// Time at which the event takes place
+	const te = T / E * e;
 
-		// Grid to use for interpolation
-		grid
-	);
+	// Add the event
+	stepper.add(te, event, grid);
 }
 ```
 
 > **Technical note:** Between exercise times, we solve the underlying PDE using a backward differentiation formula of order two (see https://en.wikipedia.org/wiki/Backward_differentiation_formula) that begins by solving from the expiry time to the initial time (recall that option pricing is often formulated as a dynamic programming problem; see https://en.wikipedia.org/wiki/Dynamic_programming and https://en.wikipedia.org/wiki/Hamilton%E2%80%93Jacobi%E2%80%93Bellman_equation). We use ```QuantPDE::Modules::BlackScholes``` to capture the "evolution" of the option price.
 
-The particular local volatility function we use is of the form ```alpha / S```. The interest rate is constant. In other words, under the risk-neutral measure, ```dS = r S dt + alpha dZ``` (```Z``` denotes a Wiener process, and the equation should be interpreted in the usual Ito integral equation sense; see https://en.wikipedia.org/wiki/Stochastic_differential#Use_in_probability_and_mathematical_finance).
+The particular local volatility function we use is of the form ```alpha / S```, where ```S``` is the stock price. The interest rate is constant. In other words, under the risk-neutral measure, ```dS = r S dt + alpha dZ``` (```Z``` denotes a Wiener process, and the equation should be interpreted in the usual Ito integral equation sense; see https://en.wikipedia.org/wiki/Stochastic_differential#Use_in_probability_and_mathematical_finance).
 
 ```cpp
 // Interest rate
@@ -112,7 +126,9 @@ const Real r = 0.04;
 // Local volatility function
 const Real alpha = 20.;
 auto v = [alpha] (Real S) { return alpha / S; };
-// A function of time can also be used by using the prototype [] (Real t, Real S) { ... }
+
+// A function of time and space can be used by using the prototype
+// [] (Real t, Real S) { ... }
 
 // Dividends
 const Real q = 0.;
@@ -161,7 +177,17 @@ RectilinearGrid1 printGrid( Axis::range(0., 10., 200.) );
 cout << accessor( printGrid, V );
 ```
 
-> **Technical note: ** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution. The grid can be refined in-place by calling ```grid.refine( RectilinearGrid1::NewTickBetweenEachPair() );``` as many times as required.
+# The power of lambda expressions
+
+The above example uses lambda expressions to accomplish two things:
+1. Specify a local volatility function
+2. Specify the exercise constraints
+
+The benefits of (1) are obvious, but the benefits of (2) are perhaps, a little more subtle. Generally, any explicit constraint (not just those pertaining to exercise) can be specified this way! For example, for an option written on a contract that pays **discrete dividends**, we may use the following constraint instead:
+
+// A dividend of one dollar is paid out at time t_div
+const D = 1.;
+auto constraint = [D] (const Interpolant1 &V, Real S) { return max( V(S) , K - S ); };
 
 # More details
 
