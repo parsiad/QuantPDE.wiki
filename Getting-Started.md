@@ -77,7 +77,9 @@ Next, we create the payoff function for a put. QuantPDE makes heavy use of lambd
 const Real K = 100.;
 
 // Payoff for a put option
-auto payoff = [K] (Real S) { return max(K - S, 0); };
+auto payoff = [K] (Real S) {
+	return max( K - S, 0 );
+};
 ```
 
 ### Exercise events (a more refined taste)
@@ -115,6 +117,8 @@ for(int e = 0; e < E; e++) {
 }
 ```
 
+### The Black-Scholes operator
+
 > **Technical note:** Between exercise times, we solve the underlying PDE using a backward differentiation formula of order two (see https://en.wikipedia.org/wiki/Backward_differentiation_formula) that begins by solving from the expiry time to the initial time (recall that option pricing is often formulated as a dynamic programming problem; see https://en.wikipedia.org/wiki/Dynamic_programming and https://en.wikipedia.org/wiki/Hamilton%E2%80%93Jacobi%E2%80%93Bellman_equation). We use ```QuantPDE::Modules::BlackScholes``` to capture the "evolution" of the option price.
 
 The particular local volatility function we use is of the form ```alpha / S```, where ```S``` is the stock price. The interest rate is constant. In other words, under the risk-neutral measure, ```dS = r S dt + alpha dZ``` (```Z``` denotes a Wiener process, and the equation should be interpreted in the usual Ito integral equation sense; see https://en.wikipedia.org/wiki/Stochastic_differential#Use_in_probability_and_mathematical_finance).
@@ -127,7 +131,7 @@ const Real r = 0.04;
 const Real alpha = 20.;
 auto v = [alpha] (Real S) { return alpha / S; };
 
-// A function of time and space can be used by using the prototype
+// A function of time and space could have been specified by using
 // [] (Real t, Real S) { ... }
 
 // Dividends
@@ -142,6 +146,8 @@ bdf2.setIteration(stepper);
 ```
 
 > **QuantPDE optimizes your problem under-the-hood to squeeze as much speed out of your machine as possible!** In this example, QuantPDE is able to recognize that the interest rate and dividend rate are constant, while the volatility function is local, but does not depend on time. Since all of the coefficients being passed to the Black-Scholes operator are not functions of time, _QuantPDE is recognizes that it only needs to factor the matrix appearing in the linear system once, and solve the linear systems occurring at every timestep using this saved factorization!_ This results in large speed boosts.
+
+### Running the solver
 
 Everything is good to go! All that remains to be done is to run the solver!
 
@@ -177,17 +183,34 @@ RectilinearGrid1 printGrid( Axis::range(0., 10., 200.) );
 cout << accessor( printGrid, V );
 ```
 
-# The power of lambda expressions
+## The power of lambda expressions
 
-The above example uses lambda expressions to accomplish two things:
-1. Specify a local volatility function
-2. Specify the exercise constraints
+The above tutorial uses lambda expressions to describe the evolution of the option using simple mathematical notation:
 
-The benefits of (1) are obvious, but the benefits of (2) are perhaps, a little more subtle. Generally, any explicit constraint (not just those pertaining to exercise) can be specified this way! For example, for an option written on a contract that pays **discrete dividends**, we may use the following constraint instead:
+* Specifying the payoff: ```max( K - S, 0. )```
+* Specifying a local volatility function: ```alpha / S```
+* Specifying the exercise constraints: ```max( V(S), K - S )```
 
+If you are not convinced yet of the added convenience gained from using lambdas, consider modifying the above code so that in addition to the exercise constraints, the underlying stock paid out discrete dividends of one dollar at each event time.
+
+> **Derivation of the dividend condition:** The price of a stock after a dividend date is ```(S+) = max( (S-) - D, 0 )```, where ```S+``` is the stock price immediately after the dividend payment and ```S-``` is the stock price immediately before the dividend payment.
+
+We can easily accomplish this by:
+
+```cpp
 // A dividend of one dollar is paid out at time t_div
 const D = 1.;
-auto constraint = [D] (const Interpolant1 &V, Real S) { return max( V(S) , K - S ); };
+auto dividendEvent = [D] (const Interpolant1 &V, Real S) { return V( max(S - D, 0.) ); };
+for(int e = 0; e < E; e++) {
+	// Time at which the event takes place
+	const te = T / E * e;
+
+	// Add the event
+	stepper.add(te, dividendEvent, grid);
+}
+```
+
+> **Technical note:** Note that the order of events at each exercise time is important! A contract whose underlying dividends are paid out before a holder's right to exercise is not the same as a contract whose underlying dividends are paid out after a holder's right to exercise. If we are modelling the former, the above code should be placed before the for-loop responsible for adding exercise events.
 
 # More details
 
