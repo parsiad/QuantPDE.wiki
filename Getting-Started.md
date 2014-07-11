@@ -90,6 +90,8 @@ auto payoff = [K] (Real S) {
 };
 ```
 
+> **Technical note**: A lambda expression (a.k.a. lambda function, anonymous function) is a function definition that is not bound to an identifier (see https://en.wikipedia.org/wiki/Lambda_(programming)).
+
 ### Exercise events (a more refined taste)
 
 Now, for the fun part. We assume that the holder of the Bermudan option is given the right to exercise the option a finite number of (uniformly spaced) times.
