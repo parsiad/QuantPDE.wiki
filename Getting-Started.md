@@ -94,7 +94,7 @@ auto payoff = [K] (Real S) {
 
 Now, for the fun part. We assume that the holder of the Bermudan option is given the right to exercise the option a finite number of (uniformly spaced) times.
 
-> **Derivation of exercise constraints:** Let ```te``` be an exercise time. At ```te```, the holder has the right to either exercise their contract or to continue holding it. Letting ```V-``` be the value of the option immediately before ```te``` (technically, as ```t->te-```) and ```V``` be the value of the option immediately after the exercise time (technically, as ```t->te+```). The price immediately before ```te``` should be the maximum of the continuation and exercise values: ```V-(S) = max( V(S), K - S, 0 ) = max( V(S), K - S )```. The last equality follows since ```V(S)``` is nonnegative (this is more involved to show, so you will have to take my word for it!).
+> **Derivation of exercise constraints:** Let ```te``` be an exercise time. At ```te```, the holder has the right to either exercise their contract or to continue holding it. Letting ```V-``` be the value of the option immediately before ```te``` (technically, as ```t->te-```) and ```V``` be the value of the option immediately after the exercise time (technically, as ```t->te+```). The price immediately before ```te``` should be the maximum of the continuation and exercise values: ```V-(S) = max( V(S), K - S, 0 ) = max( V(S), K - S )```. The last equality follows since ```V(S)``` is nonnegative (this fact takes more than one or two lines to prove, so you will have to take my word for it!).
 
 ```cpp
 // Initial time
