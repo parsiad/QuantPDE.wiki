@@ -68,6 +68,8 @@ RectilinearGrid1 grid(
 
 > **Templates and the curse of dimensionality:** If a typename in QuantPDE has an integer as a suffix (e.g. ```RectilinearGrid1```), that integer refers to the type's dimensionality. As a general rule of thumb, everything in the Core library is templated such that problems of arbitrary dimension can be solved. ```RectilinearGrid1``` is a ```typedef``` for ```RectilinearGrid<1>```.
 
+> In the Core library, templates with dimension parameters come with easy-to-use ```typedef```s for dimensions one to three. For example, ```RectilinearGrid2``` and ```RectilinearGrid3``` are also available types.
+
 > It should be noted, however, that PDEs of dimension greater than 3 are often prohibitively expensive to solve. This exponential increase in complexity per added dimension is sometimes referred to as _the curse of dimensionality_.
 
 > **Technical note:** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution.
