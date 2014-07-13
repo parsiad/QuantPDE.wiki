@@ -221,7 +221,7 @@ We can easily accomplish this by:
 ```cpp
 
 // A discrete dividend of one dollar
-const D = 1.;
+const Real D = 1.;
 
 // Relates the value of V- to V (see the above derivation)
 auto dividendEvent = [D] (const Interpolant1 &V, Real S) {
