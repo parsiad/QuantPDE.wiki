@@ -90,7 +90,7 @@ const Real K = 100.;
 
 // Payoff for a put option
 auto payoff = [K] (Real S) {
-	return max( K - S, 0 );
+	return max( {K - S, 0.} );
 };
 ```
 
@@ -117,7 +117,7 @@ const int E = 10;
 
 // Relates the value of V- to V (see the above derivation)
 auto exerciseEvent = [K] (const Interpolant1 &V, Real S) {
-	return max( V(S) , K - S );
+	return max( {V(S) , K - S} );
 };
 
 ReverseConstantStepper stepper(t0, T, dt);
@@ -125,7 +125,7 @@ ReverseConstantStepper stepper(t0, T, dt);
 // Create uniformly spaced exercise times
 for(int e = 0; e < E; e++) {
 	// Time at which the event takes place
-	const te = T / E * e;
+	const Real te = T / E * e;
 
 	// Add the event
 	stepper.add(te, exerciseEvent, grid);
@@ -225,13 +225,13 @@ const D = 1.;
 
 // Relates the value of V- to V (see the above derivation)
 auto dividendEvent = [D] (const Interpolant1 &V, Real S) {
-	return V( max(S - D, 0.) );
+	return V( max( {S - D, 0.} ) );
 };
 
 // Create uniformly spaced dividend payouts
 for(int e = 0; e < E; e++) {
 	// Time at which the event takes place
-	const te = T / E * e;
+	const Real te = T / E * e;
 
 	// Add the event
 	stepper.add(te, dividendEvent, grid);
