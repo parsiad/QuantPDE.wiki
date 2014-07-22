@@ -117,7 +117,7 @@ const int E = 10;
 
 // Relates the value of V- to V (see the above derivation)
 auto exerciseEvent = [K] (const Interpolant1 &V, Real S) {
-	return max( {V(S) , K - S} );
+	return max( {V(S), K - S} );
 };
 
 ReverseConstantStepper stepper(t0, T, dt);
