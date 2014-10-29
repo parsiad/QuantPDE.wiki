@@ -34,7 +34,7 @@ for(Index i = 0; i < X.size(); i++) {
 }
 ```
 
-As this is tedious work (especially in higher-dimensions), QuantPDE provides a mechanism to make indexing into an unrolled vector natural. 
+As this is tedious work (specifically in higher-dimensions, and when the loop structure isn't so simple), QuantPDE provides a mechanism to make indexing into an unrolled vector natural. 
 
 ```cpp
 // Create a 2-dimensional grid
