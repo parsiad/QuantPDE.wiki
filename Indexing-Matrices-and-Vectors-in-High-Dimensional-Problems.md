@@ -52,13 +52,13 @@ for(auto v_xy : G.accessor(v)) {
     Real x = xy[0], y = xy[1];
 
     // Set the value at this node
-    v_xy = x * y;
+    *v_xy = x * y;
 }
 ```
 
-The address-of operator ```&``` is used to retrieve the indices associated with the relevant node (the operator has a return type of ```const Index *index```). The dereference operator ```*```  retrieves a reference to the value in the vector associated with the relevant node (the operator has a return type of ```double &``` or ```double```, depending on the context).
+The address-of operator ```&``` is used to retrieve the indices associated with the relevant node (the operator has a return type of ```const Index *index```). The dereference operator ```*```  retrieves a reference to the value in the vector associated with the relevant node.
 
-The latter method is more useful when the dimension (i.e. number of axes) of the grid is not known ahead of time.
+The latter method is more useful when the dimension (i.e. number of axes) of the grid is not visible to the application programmer.
 
 ### It's easier with lambdas
 
