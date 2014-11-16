@@ -1,5 +1,3 @@
-# TODO List
-
 * Allow for control domains which are a function of time and space
 * It currently matters what order each linear system is associated with an iteration; this is bad
 	* Possible solution 1: Each Iteration has to specify a list of members
