@@ -48,7 +48,27 @@ To take advantage of as much compile-time auto-vectorization as possible, the Co
 
 ### Creating a spatial grid
 
-Next, we create a spatial grid upon which the PDE is solved. Future versions of QuantPDE will include provisions to automatically generate grids (e.g. based on contract features such as the strike price, etc.). For now, we use a grid that is hand-picked to place many nodes near the strike price ```K = 100```.
+Next, we create a spatial grid upon which the PDE is solved. We create a grid that places many nodes around the strike price ```K = 100```.
+
+```cpp
+// Strike price
+const Real K = 100.;
+
+// Automatic grid
+RectilinearGrid1 grid(
+    Axis::cluster(
+        0.,     // Left-hand boundary
+        10000., // Right-hand boundary
+        32,     // Number of points
+        K,      // Feature to cluster points around
+        50.     // Intensity with which to cluster around K
+    )
+);
+```
+
+Because the stock is never negative, we specify 0 as a left-hand boundary. Although the options pricing problem is specified for any S arbitrarily large, we have to truncate our grid at some finite point. We pick 10000.
+
+Alternatively, we can use a hand-picked to place many nodes near the strike price ```K = 100```:
 
 ```cpp
 RectilinearGrid1 grid(
@@ -85,9 +105,6 @@ RectilinearGrid1 grid(
 Next, we create the payoff function for a put. QuantPDE makes heavy use of lambda expressions (introduced in C++11) for rapid development.
 
 ```cpp
-// Strike price
-const Real K = 100.;
-
 // Payoff for a put option
 auto payoff = [K] (Real S) {
 	return max( K - S, 0. );
@@ -158,7 +175,7 @@ const Real q = 0.;
 BlackScholes1 bs(grid, r, v, q);
 
 // Backward-differentiation formula of order two
-ReverseLinearBDFTwo bdf2(grid, bs);
+ReverseBDFTwo1 bdf2(grid, bs);
 bdf2.setIteration(stepper);
 ```
 
