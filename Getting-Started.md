@@ -59,9 +59,9 @@ RectilinearGrid1 grid(
     Axis::cluster(
         0.,     // Left-hand boundary
         10000., // Right-hand boundary
-        32,     // Number of points
+        64,     // Number of points
         K,      // Feature to cluster points around
-        50.     // Intensity with which to cluster around K
+        5.      // Intensity with which to cluster around K
     )
 );
 ```
