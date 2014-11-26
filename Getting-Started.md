@@ -59,14 +59,14 @@ RectilinearGrid1 grid(
     Axis::cluster(
         0.,     // Left-hand boundary
         10000., // Right-hand boundary
-        64,     // Number of points
-        K,      // Feature to cluster points around
+        64,     // Number of nodes
+        K,      // Feature to cluster nodes around
         5.      // Intensity with which to cluster around K
     )
 );
 ```
 
-Because the stock is never negative, we specify 0 as a left-hand boundary. Although the options pricing problem is specified for any S arbitrarily large, we have to truncate our grid at some finite point. We pick 10000.
+Because the stock is never negative, we specify ```0``` as a left-hand boundary. Although the options pricing problem is specified for any S arbitrarily large, we have to truncate our grid at some finite point. We pick ```10000```. We want high accuracy results around ```K = 100```, and hence cluster nodes around this point. The higher the intensity we specify, the more nodes will be placed near ```K```.
 
 Alternatively, we can use a hand-picked to place many nodes near the strike price ```K = 100```:
 
@@ -89,6 +89,8 @@ RectilinearGrid1 grid(
 	}
 );
 ```
+
+This solution is not as robust.
 
 > **Templates and the curse of dimensionality:** If a typename in QuantPDE has an integer as a suffix (e.g. ```RectilinearGrid1```), that integer refers to the type's dimensionality. As a general rule of thumb, everything in the Core library is templated such that problems of arbitrary dimension can be solved. ```RectilinearGrid1``` is a ```typedef``` for ```RectilinearGrid<1>```.
 
