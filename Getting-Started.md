@@ -100,7 +100,7 @@ This solution is not as robust.
 
 > **Technical note:** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution (generally speaking).
 
-> For example, the grid can be refined in-place by adding a new node between each adjacent nodes. This particular grid-refinement procedure can be performed by performing ```grid = grid.refined();``` as many times as required.
+> For example, the grid can be refined in-place by adding a new node between each adjacent nodes. This particular grid-refinement procedure can be performed by the line ```grid = grid.refined();``` as many times as required.
 
 ### Payoffs (a first taste of QuantPDE's use of lambda expressions)
 
