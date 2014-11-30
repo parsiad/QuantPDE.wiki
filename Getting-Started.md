@@ -155,7 +155,7 @@ for(int e = 0; e < E; ++e) {
 
 > **Technical note:** Between exercise times, we solve the underlying PDE using a backward differentiation formula of order two (see https://en.wikipedia.org/wiki/Backward_differentiation_formula) that begins by solving from the expiry time to the initial time (recall that option pricing is often formulated as a dynamic programming problem; see https://en.wikipedia.org/wiki/Dynamic_programming and https://en.wikipedia.org/wiki/Hamilton%E2%80%93Jacobi%E2%80%93Bellman_equation). We use ```QuantPDE::Modules::BlackScholes``` to capture the "evolution" of the option price.
 
-The particular local volatility function we use is of the form ```alpha / S```, where ```S``` is the stock price. The interest rate is constant. In other words, under the risk-neutral measure, ```dS = r S dt + alpha dZ``` (```Z``` denotes a Wiener process, and the equation should be interpreted in the usual Ito integral equation sense; see https://en.wikipedia.org/wiki/Stochastic_differential#Use_in_probability_and_mathematical_finance).
+The particular local volatility function we use is of the form ```alpha / S```, where ```S``` is the stock price. The interest rate is constant. In other words, under the risk-neutral measure, ```dS / S = r dt + alpha dZ``` (```Z``` denotes a Wiener process, and the equation should be interpreted in the usual Ito sense; see https://en.wikipedia.org/wiki/Stochastic_differential#Use_in_probability_and_mathematical_finance).
 
 ```cpp
 // Interest rate
