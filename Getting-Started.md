@@ -233,7 +233,7 @@ The above tutorial uses lambda expressions to describe the evolution of the opti
 
 If you are not convinced yet of the added convenience gained from using lambdas, consider modifying the above code so that in addition to the exercise constraints, the underlying stock pays out **discrete dividends** of one dollar at each event time.
 
-> **Derivation of the dividend condition:** The price of a stock immediately after a dividend date is ```S = max( (S-) - D, 0 )```, where ```S-``` is the stock price immediately before the dividend payment. Letting ```V-``` and ```V``` be the prices of the contract immediately before and after the dividend is paid out. Then, ```V-(S-) = V(S) = V( max( (S-) - D, 0 ) )```.
+> **Derivation of the dividend condition:** The price of a stock immediately after a dividend date is ```S = max( (S-) - D, 0 )```, where ```S-``` is the stock price immediately before the dividend payment. Letting ```V-``` and ```V``` be the prices of the contract immediately before and after the dividend is paid out. Then, ```V-(S) = V( max( (S-) - D, 0 ) )```.
 
 We can easily accomplish this by:
 
