@@ -58,9 +58,9 @@ const Real K = 100.;
 RectilinearGrid1 grid(
     Axis::cluster(
         0.,     // Left-hand boundary
+        K,      // Feature to cluster nodes around
         10000., // Right-hand boundary
         64,     // Number of nodes
-        K,      // Feature to cluster nodes around
         5.      // Intensity with which to cluster around K
     )
 );
