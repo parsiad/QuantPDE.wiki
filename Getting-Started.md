@@ -6,7 +6,7 @@ QuantPDE is a high-performance, open-source, C++(>=11) library for pricing deriv
 
 # Examples
 
-In addition to the **tutorial below** several option-pricing examples can be found in the ```test``` directory bundled with QuantPDE (in order of difficulty):
+In addition to the **tutorial below**, several option-pricing examples can be found in the ```test``` directory bundled with QuantPDE (in order of difficulty):
 
 1. [Black Scholes put](https://github.com/parsiad/QuantPDE/blob/master/test/black_scholes.cpp)
 2. [Vanilla Bermudan put](https://github.com/parsiad/QuantPDE/blob/master/test/bermudan_put.cpp)
