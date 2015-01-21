@@ -69,7 +69,7 @@ RectilinearGrid1 grid(
 
 Because the stock is never negative, we specify ```0``` as a left-hand boundary. Although the options pricing problem is specified for any S arbitrarily large, we have to truncate our grid at some finite point. We pick ```10000```. We want high accuracy results around ```K = 100```, and hence cluster nodes around this point. The higher the specified intensity, the more nodes will be placed near ```K```.
 
-Alternatively, we can use a hand-picked grid to place many nodes near the strike price ```K = 100```:
+**Alternatively**, we can use a hand-picked grid to place many nodes near the strike price ```K = 100```:
 
 ```cpp
 RectilinearGrid1 grid(
