@@ -1,3 +1,4 @@
+* Generalize L2ProjectOnLagrangeBases1 and use it in all test code.
 * Combine TimeIteration and ToleranceIteration into a single object.
 * Allow for control domains which are a function of time and space
 * It currently matters what order each linear system is associated with an iteration; this is bad
