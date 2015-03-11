@@ -89,11 +89,11 @@ RectilinearGrid1 grid(
         64,   // Number of nodes
         5.    // Intensity with which to cluster around K
     )
-    + Axis { 225., 300., 750., 2000., 10000. } // Hand-picked points far away from 100
+    + Axis { 225., 300., 750., 2000., 10000. }
 );
 ```
 
-The higher the intensity, the more nodes will be placed around ```K```. The ```+``` operator creates a new axis by taking the union of points in existing axes.
+The higher the intensity, the more nodes will be placed around ```K```. The ```+``` operator creates a new axis by taking the union of points in existing axes. We hand-picked the points far away from the strike since only a few are needed in that region for high accuracy.
 
 > **Templates and the curse of dimensionality:** If a typename in QuantPDE has an integer as a suffix (e.g. ```RectilinearGrid1```), that integer refers to the type's dimensionality. As a general rule of thumb, everything in the Core library is templated such that problems of arbitrary dimension can be solved. ```RectilinearGrid1``` is a ```typedef``` for ```RectilinearGrid<1>```.
 
