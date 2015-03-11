@@ -55,23 +55,7 @@ Next, we create a spatial grid upon which the PDE is solved. We create a grid th
 // Strike price
 const Real K = 100.;
 
-// Automatic grid
-RectilinearGrid1 grid(
-    Axis::cluster(
-        0.,     // Left-hand boundary
-        K,      // Feature to cluster nodes around
-        10000., // Right-hand boundary
-        64,     // Number of nodes
-        5.      // Intensity with which to cluster around K
-    )
-);
-```
-
-Because the stock is never negative, we specify ```0``` as a left-hand boundary. Although the options pricing problem is specified for any S arbitrarily large, we have to truncate our grid at some finite point. We pick ```10000```. We want high accuracy results around ```K = 100```, and hence cluster nodes around this point. The higher the specified intensity, the more nodes will be placed near ```K```.
-
-**Alternatively**, we can use a hand-picked grid to place many nodes near the strike price ```K = 100```:
-
-```cpp
+// Hand-picked grid (this is generally not a robust approach)
 RectilinearGrid1 grid(
 	Axis {
 		0., 10., 20., 30., 40., 50., 60., 70.,
@@ -91,7 +75,25 @@ RectilinearGrid1 grid(
 );
 ```
 
-This solution is not as robust.
+Because the stock is never negative, we specify ```0``` as a left-hand boundary. Although the options pricing problem is specified for any S arbitrarily large, we have to truncate our grid at some finite point. We pick ```10000```. We want high accuracy results around ```K = 100```, and hence cluster nodes around this point. The higher the specified intensity, the more nodes will be placed near ```K```.
+
+**Alternatively**, we can generate a grid to automatically place many nodes near the strike price ```K = 100```:
+
+```cpp
+// Automatic grid
+RectilinearGrid1 grid(
+    Axis::cluster(
+        0.,   // Left-hand boundary
+        K,    // Feature to cluster nodes around
+        200., // Right-hand boundary
+        64,   // Number of nodes
+        5.    // Intensity with which to cluster around K
+    )
+    + Axis { 225., 300., 750., 2000., 10000. } // Hand-picked points far away from 100
+);
+```
+
+The higher the intensity, the more nodes will be placed around ```K```. The ```+``` operator creates a new axis by taking the union of points in existing axes.
 
 > **Templates and the curse of dimensionality:** If a typename in QuantPDE has an integer as a suffix (e.g. ```RectilinearGrid1```), that integer refers to the type's dimensionality. As a general rule of thumb, everything in the Core library is templated such that problems of arbitrary dimension can be solved. ```RectilinearGrid1``` is a ```typedef``` for ```RectilinearGrid<1>```.
 
