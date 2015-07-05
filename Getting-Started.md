@@ -4,6 +4,8 @@ QuantPDE is a high-performance, open-source, C++(>=11) library for pricing deriv
 
 > **Warning:** QuantPDE has only currently been verified to work with **Clang >= 3.4** and **gcc >= 4.7**. The first milestone release will be verifiably more cross-compiler (in particular, MSVC will be supported). Technically, any compiler that has standards-compliant C++>=11 support should be able to compile QuantPDE.
 
+Installation is dead simple. See [this page on the Wiki](https://github.com/parsiad/QuantPDE/wiki/Installation).
+
 # Examples
 
 In addition to the **tutorial below**, several option-pricing examples can be found in the ```examples``` directory bundled with QuantPDE (listed in order of difficulty):
