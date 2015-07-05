@@ -9,3 +9,5 @@ cd QuantPDE
 cmake .
 sudo make install
 ```
+
+To compile all the examples, run ```make``` after running ```cmake .```. The compiled binaries will appear in the ```bin``` directory.
