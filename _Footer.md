@@ -1,1 +1,1 @@
-Lost? Try the [first tutorial](https://github.com/parsiad/QuantPDE/wiki/Getting-Started)!
+Lost? Try reading the [Getting Started](https://github.com/parsiad/QuantPDE/wiki/Getting-Started) page!
