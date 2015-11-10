@@ -188,7 +188,7 @@ bdf2.setIteration(stepper);
 
 ### Running the solver
 
-Everything is good to go! All that remains to be done is to run the solver!
+Everything is good to go! All that remains to be done is to run the solver:
 
 ```cpp
 // Linear system solver
