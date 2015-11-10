@@ -190,8 +190,6 @@ bdf2.setIteration(stepper);
 
 Everything is good to go! All that remains to be done is to run the solver!
 
-> **Technical note:** A sparse LU solver is used for the linear system since it is tridiagonal. As a rule of thumb, 1-dimensional Black-Scholes type problems with explicit constraints (e.g. the Bermudan exercise constraint) should be solved with a sparse LU solver. For problems with more complicated sparsity patterns, QuantPDE is also equipped with a BiCGSTAB solver (see https://en.wikipedia.org/wiki/Biconjugate_gradient_stabilized_method).
-
 ```cpp
 // Linear system solver
 SparseLUSolver solver;
@@ -204,6 +202,8 @@ auto V = stepper.solve(
 	solver  // Linear system solver
 );
 ```
+
+> **Technical note:** A sparse LU solver is used for the linear system since it is tridiagonal. As a rule of thumb, 1-dimensional Black-Scholes type problems with explicit constraints (e.g. the Bermudan exercise constraint) should be solved with a sparse LU solver. For problems with more complicated sparsity patterns, QuantPDE is also equipped with a BiCGSTAB solver (see https://en.wikipedia.org/wiki/Biconjugate_gradient_stabilized_method).
 
 Note that the solution is returned as a function-like object. We can query the value of the option for any initial stock price by:
 
