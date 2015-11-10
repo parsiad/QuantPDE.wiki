@@ -4,7 +4,7 @@ QuantPDE is a high-performance, open-source, C++(>=11) library for pricing deriv
 
 **Before reading on, make sure to [install QuantPDE](https://github.com/parsiad/QuantPDE/wiki/Installation).**
 
-> **Warning:** QuantPDE has only currently been verified to work with **Clang >= 3.4** and **gcc >= 4.7**. The first milestone release will be verifiably more cross-compiler (in particular, MSVC will be supported). Technically, any compiler that has standards-compliant C++>=11 support should be able to compile QuantPDE.
+> **Warning:** QuantPDE has only currently been verified to work with **gcc >= 4.7**. The first milestone release will be verifiably more cross-compiler (in particular, MSVC will be supported). Technically, any compiler that has standards-compliant C++>=11 support should be able to compile QuantPDE.
 
 # Examples
 
@@ -12,7 +12,7 @@ In addition to the **tutorial below**, several option-pricing examples can be fo
 
 1. [European call with jumps](https://github.com/parsiad/QuantPDE/blob/master/examples/jump_diffusion.cpp)
 2. [Unequal borrowing/lending rates in a European straddle option](https://github.com/parsiad/QuantPDE/blob/master/examples/unequal_borrowing_lending_rates.cpp)
-3. [A convergence table for European/American (digital or nondigital) puts/calls](https://github.com/parsiad/QuantPDE/blob/master/examples/convergence_table.cpp)
+3. [A convergence table for European/American (digital or nondigital) puts/calls](https://github.com/parsiad/QuantPDE/blob/master/examples/vanilla_options.cpp)
 
 > **Technical note:** The jump-diffusion in the library used in example (3) uses an explicit evaluation of the correlation integral appearing in the partial integro-differential equation (PIDE) via the method described in  _d'Halluin, Yann, Peter A. Forsyth, and Kenneth R. Vetzal. "Robust numerical methods for contingent claims under jump diffusion processes." IMA Journal of Numerical Analysis 25.1 (2005): 87-112_.
 
