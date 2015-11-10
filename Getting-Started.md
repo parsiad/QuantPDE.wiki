@@ -190,11 +190,11 @@ bdf2.setIteration(stepper);
 
 Everything is good to go! All that remains to be done is to run the solver!
 
-> **Technical note:** QuantPDE is not currently bundled with a tridiagonal solver (but may be in a future iteration). So, even though the resulting linear system is tridiagonal, the tutorial uses the biconjugate gradient stabilized method solver (see https://en.wikipedia.org/wiki/Biconjugate_gradient_stabilized_method).
+> **Technical note:** A sparse LU solver is used for the linear system since it is tridiagonal. As a rule of thumb, 1-dimensional Black-Scholes type problems with explicit constraints (e.g. the Bermudan exercise constraint) should be solved with a sparse LU solver. For problems with more complicated sparsity patterns, QuantPDE is also equipped with a BiCGSTAB solver (see https://en.wikipedia.org/wiki/Biconjugate_gradient_stabilized_method).
 
 ```cpp
 // Linear system solver
-BiCGSTABSolver solver;
+SparseLUSolver solver;
 
 // Get the solution
 auto V = stepper.solve(
