@@ -24,7 +24,7 @@ In addition to the **tutorial below**, several option-pricing examples can be fo
 
 A Bermudan option is one that gives its holder **the right to exercise a finite number of times** (the name is a pun: Bermuda, a British overseas territory, is somewhat American and somewhat European). In this tutorial, we show you how to price a Bermudan put with a **local volatility function**. The code for this tutorial is available at https://github.com/parsiad/QuantPDE/blob/master/examples/tutorial.cpp.
 
-> **Technical note:** Local volatility is a technical term meaning that the volatility of the assets is a function of their value and time. The vanilla Black-Scholes model assumes constant volatility (see https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_equation#Derivation).
+> **Technical note:** Local volatility is a technical term meaning that the volatility of the assets is a function of their value and time. The vanilla Black-Scholes model assumes constant volatility (see https://en.wikipedia.org/wiki/Black-Scholes_equation#Derivation).
 
 ### Including QuantPDE
 
