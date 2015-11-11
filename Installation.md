@@ -10,4 +10,4 @@ cmake .
 sudo make install
 ```
 
-To compile all the examples, run ```make``` after running ```cmake .```. The compiled binaries will appear in the ```bin``` directory.
+To compile all the examples, run ```make``` after running ```cmake .```. The compiled binaries will appear in the ```bin``` directory. Some of the examples require **JsonCpp**. On Ubuntu, you can install this using ``sudo apt-get install libjsoncpp-dev``.
