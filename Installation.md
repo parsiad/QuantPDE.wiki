@@ -1,13 +1,54 @@
-## UNIX-like (i.e. Linux, OS X, etc.)
+## Ubuntu
 
-First, make sure **CMake** and the **Eigen3 headers** are installed on your system. For example, on **Ubuntu**, you can install these using ```sudo apt-get install cmake libeigen3-dev```.
+First, install **CMake** and **Eigen3**:
+
+```
+sudo apt-get install cmake libeigen3-dev
+```
+
+Some of the examples require **JsonCpp** (this step is only required if you wish to compile the examples):
+
+```
+sudo apt-get install libjsoncpp-dev
+```
 
 Then, simply run the following commands:
+
 ```
 git clone https://github.com/parsiad/QuantPDE.git
 cd QuantPDE
 cmake .
-sudo make install
+sudo make install # to install the library
+make # to compile the examples
 ```
 
-To compile all the examples, run ```make``` after running ```cmake .```. The compiled binaries will appear in the ```bin``` directory. Some of the examples require **JsonCpp**. On Ubuntu, you can install this using ``sudo apt-get install libjsoncpp-dev``.
+The compiled examples will appear in the ```bin``` directory.
+
+## OS X with Homebrew
+
+If you do not already have Homebrew, you can install it by following the instructions at http://brew.sh/.
+
+First, install **CMake** and **Eigen3**:
+
+```
+brew install cmake
+brew install eigen
+```
+
+Some of the examples require **JsonCpp** (this step is only required if you wish to compile the examples):
+
+```
+brew install jsoncpp
+```
+
+Then, simply run the following commands:
+
+```
+git clone https://github.com/parsiad/QuantPDE.git
+cd QuantPDE
+cmake .
+sudo make install # to install the library
+make # to compile the examples
+```
+
+The compiled examples will appear in the ```bin``` directory.
