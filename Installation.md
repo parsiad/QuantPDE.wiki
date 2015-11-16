@@ -6,7 +6,7 @@ First, install **CMake** and **Eigen3**:
 sudo apt-get install cmake libeigen3-dev
 ```
 
-Some of the examples require **JsonCpp** (this step is only required if you wish to compile the examples):
+Some of the examples require **JsonCpp** (this step is only required if you wish to compile those examples):
 
 ```
 sudo apt-get install libjsoncpp-dev
@@ -35,7 +35,7 @@ brew install cmake
 brew install eigen
 ```
 
-Some of the examples require **JsonCpp** (this step is only required if you wish to compile the examples):
+Some of the examples require **JsonCpp** (this step is only required if you wish to compile those examples):
 
 ```
 brew install jsoncpp
