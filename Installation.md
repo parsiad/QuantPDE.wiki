@@ -1,3 +1,8 @@
+### Contents
+ 
+* [Ubuntu](https://github.com/parsiad/QuantPDE/wiki/Installation#ubuntu)
+* [OS X with Homebrew](https://github.com/parsiad/QuantPDE/wiki/Installation#os-x-with-homebrew)
+
 ## Ubuntu
 
 First, install **CMake** and **Eigen3**:
