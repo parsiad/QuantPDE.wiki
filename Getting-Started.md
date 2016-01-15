@@ -14,7 +14,7 @@ In addition to the **tutorial below**, several option-pricing examples can be fo
 2. [Unequal borrowing/lending rates in a European straddle option](https://github.com/parsiad/QuantPDE/blob/master/examples/unequal_borrowing_lending_rates.cpp)
 3. [A convergence table for European/American (digital or nondigital) puts/calls](https://github.com/parsiad/QuantPDE/blob/master/examples/vanilla_options.cpp)
 
-> **Technical note:** The jump-diffusion in the library used in example (3) uses an explicit evaluation of the correlation integral appearing in the partial integro-differential equation (PIDE) via the method described in  _d'Halluin, Yann, Peter A. Forsyth, and Kenneth R. Vetzal. "Robust numerical methods for contingent claims under jump diffusion processes." IMA Journal of Numerical Analysis 25.1 (2005): 87-112_.
+> **Technical note:** The jump-diffusion in the library used in example (1) uses an explicit evaluation of the correlation integral appearing in the partial integro-differential equation (PIDE) via the method described in  _d'Halluin, Yann, Peter A. Forsyth, and Kenneth R. Vetzal. "Robust numerical methods for contingent claims under jump diffusion processes." IMA Journal of Numerical Analysis 25.1 (2005): 87-112_.
 
 > **Technical note:** The American option valuation technique used in example (4) uses the penalty method described in _d’Halluin, Yann, Peter A. Forsyth, and George Labahn. "A penalty method for American options with jump diffusion processes." Numerische Mathematik 97.2 (2004): 321-352_.
 
