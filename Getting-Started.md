@@ -24,8 +24,6 @@ In addition to the **tutorial below**, several option-pricing examples can be fo
 
 A Bermudan option is one that gives its holder **the right to exercise a finite number of times** (the name is a pun: Bermuda, a British overseas territory, is somewhat American and somewhat European). In this tutorial, we show you how to price a Bermudan put with a **local volatility function**. The code for this tutorial is available at https://github.com/parsiad/QuantPDE/blob/master/examples/tutorial.cpp.
 
-> **Technical note:** Local volatility is a technical term meaning that the volatility of the assets is a function of their value and time. The vanilla Black-Scholes model assumes constant volatility (see https://en.wikipedia.org/wiki/Black-Scholes_equation#Derivation).
-
 ### Including QuantPDE
 
 The first thing we do is include QuantPDE and the associated modules that we are going to use. We also include a few other things from the standard library (namespace ```std```) to be used in the tutorial.
@@ -44,8 +42,6 @@ using namespace std;
 ```
 
 To take advantage of as much compile-time auto-vectorization as possible, the Core and Modules routines are not compiled into objects (and hence there is nothing to link to!).
-
-> **Technical note:** In the future, QuantPDE will be bundled with black-box pricing routines for particular contracts. These routines will be compiled into a library for convenience, and linking will be necessary to use them.
 
 ### Creating a spatial grid
 
@@ -78,7 +74,7 @@ RectilinearGrid1 grid(
 Because the stock is never negative, we specify ```0``` as a left-hand boundary. Although the options pricing problem is specified for any S arbitrarily large, we have to truncate our grid at some finite point. We pick ```10000```. We want high accuracy results around ```K = 100```, and hence cluster nodes around this point. The higher the specified intensity, the more nodes will be placed near ```K```.
 
 > **Alternatively**, we can generate a grid to automatically place many nodes near the strike price ```K = 100```:
-```cpp
+> ```cpp
 // Automatic grid
 RectilinearGrid1 grid(
     Axis::cluster(
@@ -90,7 +86,7 @@ RectilinearGrid1 grid(
     )
     + Axis { 225., 300., 750., 2000., 10000. }
 );
-```
+> ```
 >
 > The higher the intensity, the more nodes will be placed around ```K```. The ```+``` operator creates a new axis by taking the union of points in existing axes. We hand-picked the points far away from the strike since only a few are needed in that region for high accuracy.
 
