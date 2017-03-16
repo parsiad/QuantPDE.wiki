@@ -74,7 +74,7 @@ RectilinearGrid1 grid(
 Because the stock is never negative, we specify ```0``` as a left-hand boundary. Although the options pricing problem is specified for any S arbitrarily large, we have to truncate our grid at some finite point. We pick ```10000```. We want high accuracy results around ```K = 100```, and hence cluster nodes around this point. The higher the specified intensity, the more nodes will be placed near ```K```.
 
 > **Alternatively**, we can generate a grid to automatically place many nodes near the strike price ```K = 100```:
-> ```cpp
+```cpp
 // Automatic grid
 RectilinearGrid1 grid(
     Axis::cluster(
@@ -86,19 +86,14 @@ RectilinearGrid1 grid(
     )
     + Axis { 225., 300., 750., 2000., 10000. }
 );
-> ```
->
+```
 > The higher the intensity, the more nodes will be placed around ```K```. The ```+``` operator creates a new axis by taking the union of points in existing axes. We hand-picked the points far away from the strike since only a few are needed in that region for high accuracy.
 
 > **Templates and the curse of dimensionality:** If a typename in QuantPDE has an integer as a suffix (e.g. ```RectilinearGrid1```), that integer refers to the type's dimensionality. As a general rule of thumb, everything in the Core library is templated such that problems of arbitrary dimension can be solved. ```RectilinearGrid1``` is a ```typedef``` for ```RectilinearGrid<1>```.
-
+>
 > In the Core library, templates with dimension parameters come with easy-to-use ```typedef```s for dimensions one to three. For example, ```RectilinearGrid2``` and ```RectilinearGrid3``` are also available types.
-
+>
 > PDEs of dimension greater than 3 are often prohibitively expensive to solve. This exponential increase in complexity per added dimension is sometimes referred to as _the curse of dimensionality_. Regardless, writing code for high-dimensional problems is identical to writing code for low-dimensional problems.
-
-> **Technical note:** In this tutorial, we use constant timestepping on the above rectilinear grid to solve for the option price. For those of you unfamiliar with numerical PDE methods, adding more nodes to the grid and decreasing the size of the timestep will increase the accuracy of the solution (generally speaking).
-
-> For example, the grid can be refined by adding a new node between each adjacent nodes. This particular grid-refinement procedure can be performed by the line ```auto newGrid = grid.refined();```. If you would like to repeat this procedure multiple times, you can pass a positive integer ```n``` to the ```refined()``` function as its first and only argument. The larger the integer ```n```, the finer the resulting grid. A value of zero results in no refinement.
 
 ### Payoffs (a first taste of QuantPDE's use of lambda expressions)
 
@@ -110,8 +105,6 @@ auto payoff = [K] (Real S) {
 	return max( K - S, 0. );
 };
 ```
-
-> **Technical note**: A lambda expression (a.k.a. lambda function, anonymous function) is a function definition that is not bound to an identifier (see https://en.wikipedia.org/wiki/Lambda_(programming)#C.2B.2B_.28since_C.2B.2B11.29).
 
 ### Exercise events (a more refined taste)
 
@@ -151,7 +144,7 @@ for(int e = 0; e < E; ++e) {
 
 ### The Black-Scholes operator
 
-> **Technical note:** Between exercise times, we solve the underlying PDE using a backward differentiation formula of order two (see https://en.wikipedia.org/wiki/Backward_differentiation_formula) that begins by solving from the expiry time to the initial time (recall that option pricing is often formulated as a dynamic programming problem; see https://en.wikipedia.org/wiki/Dynamic_programming). We use ```QuantPDE::Modules::BlackScholes``` to capture the "evolution" of the option price.
+> **Technical note:** Between exercise times, we solve the underlying PDE using a backward differentiation formula of order two that begins by solving from the expiry time to the initial time. We use ```QuantPDE::Modules::BlackScholes``` to capture the "evolution" of the option price.
 
 The particular local volatility function we use is of the form ```alpha / S```, where ```S``` is the stock price. The interest rate is constant. In other words, under the risk-neutral measure, ```dS = r S dt + alpha dZ``` (```Z``` denotes a Wiener process, and the equation should be interpreted in the usual Ito sense; see https://en.wikipedia.org/wiki/Stochastic_differential#Use_in_probability_and_mathematical_finance).
 
@@ -198,7 +191,7 @@ auto V = stepper.solve(
 );
 ```
 
-> **Technical note:** A sparse LU solver is used for the linear system since it is tridiagonal. As a rule of thumb, 1-dimensional Black-Scholes type problems with explicit constraints (e.g. the Bermudan exercise constraint) should be solved with a sparse LU solver. For problems with more complicated sparsity patterns, QuantPDE is also equipped with a BiCGSTAB solver (see https://en.wikipedia.org/wiki/Biconjugate_gradient_stabilized_method).
+> **Technical note:** A sparse LU solver is used for the linear system since it is tridiagonal. As a rule of thumb, 1-dimensional Black-Scholes type problems with explicit constraints (e.g. the Bermudan exercise constraint) should be solved with a sparse LU solver. For problems with more complicated sparsity patterns, QuantPDE is also equipped with a [BiCGSTAB](https://en.wikipedia.org/wiki/Biconjugate_gradient_stabilized_method) solver.
 
 Note that the solution is returned as a function-like object. We can query the value of the option for any initial stock price by:
 
