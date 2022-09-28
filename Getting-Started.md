@@ -95,9 +95,9 @@ RectilinearGrid1 grid(
 >
 > PDEs of dimension greater than 3 are often prohibitively expensive to solve. This exponential increase in complexity per added dimension is sometimes referred to as _the curse of dimensionality_. Regardless, writing code for high-dimensional problems is identical to writing code for low-dimensional problems.
 
-### Payoffs (a first taste of QuantPDE's use of lambda expressions)
+### Payoffs
 
-Next, we create the payoff function for a put. QuantPDE makes heavy use of lambda expressions (introduced in C++11) for rapid development.
+Next, we create the payoff function for a put. By convention, QuantPDE often uses lambda expressions (introduced in C++11) for readability.
 
 ```cpp
 // Payoff for a put option
@@ -214,7 +214,7 @@ cout << accessor( printGrid, V );
 
 **Great work!** You've successfully written your first program in QuantPDE.
 
-## The power of lambda expressions
+## More lambda expressions
 
 The above tutorial uses lambda expressions to describe the evolution of the option using simple mathematical notation:
 
@@ -222,7 +222,7 @@ The above tutorial uses lambda expressions to describe the evolution of the opti
 * Specifying a local volatility function: ```alpha / S```
 * Specifying the exercise constraints: ```max( V(S), K - S )```
 
-If you are not convinced yet of the added convenience gained from using lambdas, consider modifying the above code so that in addition to the exercise constraints, the underlying stock pays out **discrete dividends** of one dollar at each event time.
+To demonstrate some more readable lambda-style code, consider modifying the above so that in addition to the exercise constraints, the underlying stock pays out **discrete dividends** of one dollar at each event time.
 
 > **Derivation of the dividend condition:** The price of a stock immediately after a dividend date is ```S = max( (S-) - D, 0 )```, where ```S-``` is the stock price immediately before the dividend payment. Letting ```V-``` and ```V``` be the prices of the contract immediately before and after the dividend is paid out. Then, ```V-(S-) = V(S) = V( max( (S-) - D, 0 ) )```.
 
